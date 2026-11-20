@@ -14,11 +14,11 @@ This folder contains comprehensive HaasScript documentation optimized for AI age
 - **AGENTS.md** (this file) - AI agent guidance and best practices for helping users with HaasScript (non-MCP sessions)
 - **HAASSCRIPT.md** - Technical command reference with type system, execution model, and command index
 - **haasscript/** - Detailed command references organized by domain:
-  - `technical-analysis.md` - 157 commands (RSI, MACD, Bollinger Bands, etc.)
+  - `technical-analysis.md` - 179 commands (RSI, MACD, Bollinger Bands, etc.)
   - `trading.md` - 135 commands (positions, orders, signals, safeties)
   - `helpers.md` - 118 commands (arrays, math, strings, flow control)
   - `enumerations.md` - 198 constant values
-  - `data-and-prices.md` - 64 commands (price data, market info, wallet)
+  - `data-and-prices.md` - 65 commands (price data, market info, wallet)
   - `advanced.md` - 96 commands (input fields, charting, ML)
 
 **How to use these docs:**

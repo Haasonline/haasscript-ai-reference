@@ -890,7 +890,7 @@ Return the selected account guid.
 InputAccountMarket(label, [tooltip], [group])
 ```
 
-Creates an account, market & leverage dropdown.
+Creates an account drop-down and a market drop-down for that account.
 
 **Parameters:**
 
@@ -1056,7 +1056,7 @@ Creates a market dropdown. The market options are related to the main account se
 
 **Returns:** `string`
 
-Returns the selected market. For example BITMEX_XBT_USD_XBTUSD.
+Returns the selected market. For example BYBITUSDT_BTC_USDT_PERPETUAL.
 
 ---
 
@@ -1149,7 +1149,7 @@ Creates a price source dropdown.
 
 **Returns:** `string`
 
-Returns the selected price source as string. For example BITSTAMP.
+Returns the selected price source as string. For example KRAKEN.
 
 ---
 
@@ -1173,7 +1173,7 @@ Creates a price source & market dropdown.
 
 **Returns:** `string`
 
-Returns the selected market as string. For example BITSTAMP_BTC_USD_.
+Returns the selected market as string. For example KRAKEN_BTC_USD_.
 
 ---
 
@@ -1414,7 +1414,7 @@ Gets the main market of the bot.
 
 **Returns:** `string`
 
-Returns a market string. For example: BITFINEX_BTC_USD_ or BITMEX_XBT_USD_XBTUSD.
+Returns a market string. For example: BITFINEX_BTC_USD_ or BYBITUSDT_BTC_USDT_PERPETUAL.
 
 ---
 
@@ -1643,16 +1643,17 @@ Returns the margin mode enum.
 ## GetMaxLeverage
 
 ```lua
-GetMaxLeverage([market])
+GetMaxLeverage([market], [notional])
 ```
 
-Gets the maximum leverage for current or specified market.
+Gets the maximum leverage for current or specified market. Pass a notional to get the maximum for a position of that size: exchanges lower the allowed leverage as a position grows (leverage brackets / risk limits). Notional is the position value in the contract's margin currency: the quote currency (USDT) for linear contracts, the base coin (BTC) for inverse ones. Exchanges without published brackets return the plain maximum.
 
 **Parameters:**
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | `market` | `string` | No | The market returned by PriceMarket(), InputAccountMarket() or InputMarket() for example. |
+| `notional` | `number` | No | Optional position value in the margin currency. 0 or omitted returns the maximum for the smallest position. |
 
 **Returns:** `number`
 
@@ -1680,7 +1681,7 @@ Returns the order type enum.
 GetPositionMode([accountId], [market])
 ```
 
-Gets the current position mode for current or specified market.
+Gets the current position mode for current or specified market. The account comes first: GetPositionMode(accountId, market). A market passed as the only argument, GetPositionMode(market), is also accepted.
 
 **Parameters:**
 
@@ -1884,7 +1885,7 @@ Returns true if successfully set, otherwise false.
 SetOrderType(type)
 ```
 
-Overwrites the order type with the given type. This can be used to execute different order types on managed trading.
+Overwrites the order type with the given type. This can be used to execute different order types on managed trading. Only LimitOrderType, MarketOrderType, NoTimeOutOrderType and MakerOrCancelOrderType are accepted. The conditional types (StopLimitOrderType, StopMarketOrderType, TakeProfitLimitOrderType, TakeProfitMarketOrderType, and the 'Trailing stop market order' choice of InputOrderType) need a triggerPrice, so use them with the Place*Order commands instead: SetOrderType() refuses them with a warning and keeps the current order type.
 
 **Parameters:**
 

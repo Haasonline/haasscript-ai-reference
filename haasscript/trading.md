@@ -1022,7 +1022,7 @@ Returns an array with order information.
 | 6 | `isCancelled` | `boolean` | If true, the order closed without counting as filled (see isFilled): it was cancelled or failed, or it closed after filling only partially. |
 | 7 | `feeCosts` | `number` | The total fee costs. |
 | 8 | `feeCurrency` | `number` | The currency of the fee costs. |
-| 9 | `openTime` | `number` | The time the order is or has been open for in minutes. |
+| 9 | `openTime` | `number` | The time the order is or has been open for, in seconds. |
 | 10 | `positionId` | `string` | The position identifier related to the order. |
 | 11 | `orderId` | `string` | The unique order identifier. |
 | 12 | `isEnterOrder` | `boolean` | If true, the order is an enter order. |
@@ -1229,7 +1229,7 @@ Calculates the ROI based on used margin and unrealized + realized profits.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | `positionId` | `string` | No | Optional unique identifier. Required when the bot is trading multiple position at once. |
-| `targetPrice` | `number` | No | Optional target price. Default is the best bid/ask. |
+| `targetPrice` | `number` | No | Optional target price. When set, returns the ROI the whole position would have if closed at this price: realized profits, fees and earlier partial exits included, over the margin of all enter orders. Without it, returns the current ROI of the open part, so the two can differ even at the current price. |
 
 **Returns:** `number`
 
@@ -1290,7 +1290,7 @@ Gets all the information from the open bot position.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | `positionId` | `string` | No | Optional unique identifier. Required when the bot is trading multiple position at once. |
-| `includeClosed` | `boolean` | No | True for total position amount (default), false for only open amount. Affects enterPrice value in returned object. |
+| `includeClosed` | `boolean` | No | Ignored; kept for compatibility. amount is always the open amount and enterPrice the average enter price of it. |
 
 **Returns:** `dynamic`
 
@@ -1862,7 +1862,7 @@ Returns the reversed signal.
 SaveRemoteSignal(id, secret, signal)
 ```
 
-This command can save and distribute a trading signal over the HaasCloud. This can be used in combination with trade signal enumeration. For example SignalLong(), SignalShort(), SignalExitPosition() or SignalNone().
+This command can save and distribute a trading signal over the HaasCloud. This can be used in combination with trade signal enumeration. For example SignalLong(), SignalShort(), SignalExitPosition() or SignalNone(). Only publishes from a running bot. In backtests, labs and the editor's compile pass it does nothing.
 
 **Parameters:**
 
@@ -2103,7 +2103,7 @@ Generates a sell signal on spot or a short signal on margin & leverage.
 DoSignal(signal, [note])
 ```
 
-Processes a signal enum. Triggers a DoLong() when the signal equals SignalLong, a DoShort() when the signal equals SignalShort, a DoExitPosition() when the signal equals SignalExitPosition and does nothing when the signal is SignalNone.
+Processes a signal enum. Triggers a DoLong() when the signal equals SignalLong, a DoShort() when the signal equals SignalShort, a DoExitPosition() when the signal equals SignalExitPosition, exits only the long position when the signal equals SignalExitLong, exits only the short position when the signal equals SignalExitShort (both do nothing when that side has no position, and SignalExitShort never trades on spot) and does nothing when the signal is SignalNone.
 
 **Parameters:**
 
@@ -2380,7 +2380,7 @@ Validates if all the signals agree.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `signals[]` | `...boolean` | No | Safety signals collection. Takes a variable number of arguments. |
+| `signals[]` | `...boolean` | No | Safety signals collection. Takes a variable number of arguments. Pass each value as a separate argument: a table counts only its first element. |
 
 **Returns:** `boolean`
 
@@ -2400,7 +2400,7 @@ Checks a collection for active safety signals.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `signals[]` | `...boolean` | No | Safety signals collection. Takes a variable number of arguments. |
+| `signals[]` | `...boolean` | No | Safety signals collection. Takes a variable number of arguments. Pass each value as a separate argument: a table counts only its first element. |
 
 **Returns:** `boolean`
 
@@ -2421,7 +2421,7 @@ Checks the safety, indicator & insurance signal. If a safety is active, DoExitPo
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | `safetySignal` | `boolean` | No | Safety container result. |
-| `indicatorSignal` | `enum` | No | Indicator container result. |
+| `indicatorSignal` | `enum` | No | Indicator container result. SignalLong, SignalShort, SignalExitLong, SignalExitShort and SignalExitPosition are executed when the insurances agree. SignalNone, SignalError, SignalReservedA and SignalReservedB are ignored. |
 | `insuranceSignal` | `boolean` | No | Insurance container result. |
 
 **Returns:** `void`
@@ -2460,7 +2460,7 @@ AmountLabel([market])
 
 **Aliases:** `AmountCurrency`
 
-Gets the amount label. For reflection, in case the market is Bitstamp BTC/USDit will return 'BTC'. When we are on BitMEX XBT/USD (XBTUSD), it will return 'contract(s)'.
+Gets the amount label. For reflection, in case the market is Kraken BTC/USD it will return 'BTC'. When we are on the Binance COIN-M BTC/USD perpetual (BINANCEQUARTERLY_BTC_USD_PERPETUAL), it will return 'Contract(s)'.
 
 **Parameters:**
 
@@ -2500,7 +2500,7 @@ Returns the trade amount step size.
 BaseCurrency([market])
 ```
 
-Returns the base currency of the market. For reflection, in case we are on Bitstamp BTC/USD it will return 'BTC'.
+Returns the base currency of the market. For reflection, in case we are on Kraken BTC/USD it will return 'BTC'.
 
 **Parameters:**
 
@@ -2815,7 +2815,7 @@ ProfitLabel([market])
 
 **Aliases:** `ProfitCurrency`
 
-Returns the profit label. For reflection, in case the market is Bitstamp BTC/USD it will return 'USD'. When we are on BitMEX XBT/USD (XBTUSD), it will return 'XBT'.
+Returns the profit label. For reflection, in case the market is Kraken BTC/USD it will return 'USD'. When we are on the Binance COIN-M BTC/USD perpetual (BINANCEQUARTERLY_BTC_USD_PERPETUAL), it will return 'BTC'.
 
 **Parameters:**
 
@@ -2835,7 +2835,7 @@ Returns the profit label as string.
 QuoteCurrency([market])
 ```
 
-Returns the quote currency of the market. For reflection, in case we are on Bitstamp BTC/USD it will return 'USD'.
+Returns the quote currency of the market. For reflection, in case we are on Kraken BTC/USD it will return 'USD'.
 
 **Parameters:**
 
@@ -2855,7 +2855,7 @@ Returns the quote currency as string.
 SetFee(percentage, [market])
 ```
 
-Saves a custom fee percentage which is used in back tests and returned by Fee().
+Sets a custom fee percentage for backtests: the backtest charges it as both the maker and the taker fee, and Fee(), MakersFee() and TakersFee() return it. It has no effect on live or paper trading, which use the exchange's fees.
 
 **Parameters:**
 
@@ -2910,18 +2910,18 @@ Returns the market information on an array.
 
 | Index | Name | Type | Description |
 |-------|------|------|-------------|
-| 1 | `baseCurrency` | `string` | The base currency of the market. For reflection, in case we are on Bitstamp BTC/USD it will return 'BTC'. |
-| 2 | `quoteCurrency` | `string` | The quote currency of the market. For reflection, in case we are on Bitstamp BTC/USD it will return 'USD'. |
+| 1 | `baseCurrency` | `string` | The base currency of the market. For reflection, in case we are on Kraken BTC/USD it will return 'BTC'. |
+| 2 | `quoteCurrency` | `string` | The quote currency of the market. For reflection, in case we are on Kraken BTC/USD it will return 'USD'. |
 | 3 | `contractName` | `string` | The contract name of the market. Empty on spot/margin markets. |
 | 4 | `contractValue` | `number` | The value of a single contract, defined in their denomination. |
 | 5 | `makersFee` | `number` | Makers fee of the market. |
 | 6 | `takersFee` | `number` | Takers fee of the market. |
-| 7 | `underlyingAsset` | `string` | The underlying assets of the market. For reflection, in case we are on Bitstamp BTC/USD it will return 'BTC'. When we are on BitMEX XBT/USD (XBTUSD), it will return 'XBT'. |
+| 7 | `underlyingAsset` | `string` | The underlying assets of the market. For reflection, in case we are on Kraken BTC/USD it will return 'BTC'. When we are on the Binance COIN-M BTC/USD perpetual (BINANCEQUARTERLY_BTC_USD_PERPETUAL), it will return 'BTC'. |
 | 8 | `minimumTradeAmount` | `number` | The minimum trade amount on a the last price while keeping exchange specifications in consideration. |
 | 9 | `minimumTradeVolume` | `number` | The minimum trade volume. Denominated in the quote currency. |
 | 10 | `calculatedMinTradeAmount` | `number` | The minimum trade amount on a the last price while keeping exchange specifications in consideration. |
-| 11 | `profitLabel` | `string` | The profit label of the market. For reflection, in case the market is Bitstamp BTC/USD it will return 'BTC'. When we are on BitMEX XBT/USD (XBTUSD), it will return 'XBT'. |
-| 12 | `amountLabel` | `string` | The amount label of the market. For reflection, in case the market is Bitstamp BTC/USD it will return 'BTC'. When we are on BitMEX XBT/USD (XBTUSD), it will return 'contract(s)'. |
+| 11 | `profitLabel` | `string` | The profit label of the market. For reflection, in case the market is Kraken BTC/USD it will return 'USD'. When we are on the Binance COIN-M BTC/USD perpetual (BINANCEQUARTERLY_BTC_USD_PERPETUAL), it will return 'BTC'. |
+| 12 | `amountLabel` | `string` | The amount label of the market. For reflection, in case the market is Kraken BTC/USD it will return 'BTC'. When we are on the Binance COIN-M BTC/USD perpetual (BINANCEQUARTERLY_BTC_USD_PERPETUAL), it will return 'Contract(s)'. |
 | 13 | `marketType` | `enum` | The market type enumeration of the market. |
 
 ---
@@ -2932,7 +2932,7 @@ Returns the market information on an array.
 UnderlyingAsset([market])
 ```
 
-Returns the underlying assets of the market. For reflection, in case we are on Bitstamp BTC/USD it will return 'BTC'. When we are on BitMEX XBT/USD (XBTUSD), it will return 'XBT'.
+Returns the underlying assets of the market. For reflection, in case we are on Kraken BTC/USD it will return 'BTC'. When we are on the Binance COIN-M BTC/USD perpetual (BINANCEQUARTERLY_BTC_USD_PERPETUAL), it will return 'BTC'.
 
 **Parameters:**
 

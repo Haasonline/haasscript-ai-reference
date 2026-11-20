@@ -1242,7 +1242,7 @@ Aqua
 Aqua([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Aqua, Aqua() or with a specific opacity Aqua(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Aqua, Aqua() or with a specific opacity Aqua(10).
 
 **Parameters:**
 
@@ -1252,7 +1252,7 @@ Enumeration, returns a color hex string. Can be used as Aqua, Aqua() or with a s
 
 **Returns:** `string`
 
-Returns hex string of aqua (#00FFFF)
+Returns the color aqua (#00FFFF)
 
 ---
 
@@ -1263,7 +1263,7 @@ Black
 Black([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Black, Black() or with a specific opacity Black(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Black, Black() or with a specific opacity Black(10).
 
 **Parameters:**
 
@@ -1273,7 +1273,7 @@ Enumeration, returns a color hex string. Can be used as Black, Black() or with a
 
 **Returns:** `string`
 
-Returns hex string of black (#000000)
+Returns the color black (#000000)
 
 ---
 
@@ -1284,7 +1284,7 @@ Blue
 Blue([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Blue, Blue() or with a specific opacity Blue(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Blue, Blue() or with a specific opacity Blue(10).
 
 **Parameters:**
 
@@ -1294,7 +1294,7 @@ Enumeration, returns a color hex string. Can be used as Blue, Blue() or with a s
 
 **Returns:** `string`
 
-Returns hex string of blue (#0000CC)
+Returns the color blue (#0000CC)
 
 ---
 
@@ -1328,7 +1328,7 @@ Cyan
 Cyan([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Cyan, Cyan() or with a specific opacity Cyan(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Cyan, Cyan() or with a specific opacity Cyan(10).
 
 **Parameters:**
 
@@ -1338,7 +1338,7 @@ Enumeration, returns a color hex string. Can be used as Cyan, Cyan() or with a s
 
 **Returns:** `string`
 
-Returns hex string of cyan (#00CCCC)
+Returns the color cyan (#00CCCC)
 
 ---
 
@@ -1349,7 +1349,7 @@ DarkGray
 DarkGray([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as DarkGray, DarkGray() or with a specific opacity DarkGray(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as DarkGray, DarkGray() or with a specific opacity DarkGray(10).
 
 **Parameters:**
 
@@ -1359,7 +1359,7 @@ Enumeration, returns a color hex string. Can be used as DarkGray, DarkGray() or 
 
 **Returns:** `string`
 
-Returns hex string of darkgray (#808080)
+Returns the color darkgray (#808080)
 
 ---
 
@@ -1370,7 +1370,7 @@ DarkGreen
 DarkGreen([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as DarkGreen, DarkGreen() or with a specific opacity DarkGreen(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as DarkGreen, DarkGreen() or with a specific opacity DarkGreen(10).
 
 **Parameters:**
 
@@ -1380,7 +1380,7 @@ Enumeration, returns a color hex string. Can be used as DarkGreen, DarkGreen() o
 
 **Returns:** `string`
 
-Returns hex string of darkgreen (#008000)
+Returns the color darkgreen (#008000)
 
 ---
 
@@ -1391,7 +1391,7 @@ Fuchsia
 Fuchsia([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Fuchsia, Fuchsia() or with a specific opacity Fuchsia(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Fuchsia, Fuchsia() or with a specific opacity Fuchsia(10).
 
 **Parameters:**
 
@@ -1401,7 +1401,7 @@ Enumeration, returns a color hex string. Can be used as Fuchsia, Fuchsia() or wi
 
 **Returns:** `string`
 
-Returns hex string of fuchsia (#FF00FF)
+Returns the color fuchsia (#FF00FF)
 
 ---
 
@@ -1412,7 +1412,7 @@ Gold
 Gold([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Gold, Gold() or with a specific opacity Gold(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Gold, Gold() or with a specific opacity Gold(10).
 
 **Parameters:**
 
@@ -1422,7 +1422,7 @@ Enumeration, returns a color hex string. Can be used as Gold, Gold() or with a s
 
 **Returns:** `string`
 
-Returns hex string of gold (#CC9900)
+Returns the color gold (#CC9900)
 
 ---
 
@@ -1433,7 +1433,7 @@ Gray
 Gray([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Gray, Gray() or with a specific opacity Gray(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Gray, Gray() or with a specific opacity Gray(10).
 
 **Parameters:**
 
@@ -1443,7 +1443,7 @@ Enumeration, returns a color hex string. Can be used as Gray, Gray() or with a s
 
 **Returns:** `string`
 
-Returns hex string of gray (#C0C0C0)
+Returns the color gray (#C0C0C0)
 
 ---
 
@@ -1454,7 +1454,7 @@ Green
 Green([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Green, Green() or with a specific opacity Green(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Green, Green() or with a specific opacity Green(10).
 
 **Parameters:**
 
@@ -1464,7 +1464,7 @@ Enumeration, returns a color hex string. Can be used as Green, Green() or with a
 
 **Returns:** `string`
 
-Returns hex string of green (#00FF00)
+Returns the color green (#00FF00)
 
 ---
 
@@ -1475,7 +1475,7 @@ Maroon
 Maroon([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Maroon, Maroon() or with a specific opacity Maroon(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Maroon, Maroon() or with a specific opacity Maroon(10).
 
 **Parameters:**
 
@@ -1485,7 +1485,7 @@ Enumeration, returns a color hex string. Can be used as Maroon, Maroon() or with
 
 **Returns:** `string`
 
-Returns hex string of maroon (#800000)
+Returns the color maroon (#800000)
 
 ---
 
@@ -1496,7 +1496,7 @@ Olive
 Olive([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Olive, Olive() or with a specific opacity Olive(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Olive, Olive() or with a specific opacity Olive(10).
 
 **Parameters:**
 
@@ -1506,7 +1506,7 @@ Enumeration, returns a color hex string. Can be used as Olive, Olive() or with a
 
 **Returns:** `string`
 
-Returns hex string of olive (#808000)
+Returns the color olive (#808000)
 
 ---
 
@@ -1517,7 +1517,7 @@ Orange
 Orange([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Orange, Orange() or with a specific opacity Orange(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Orange, Orange() or with a specific opacity Orange(10).
 
 **Parameters:**
 
@@ -1527,7 +1527,7 @@ Enumeration, returns a color hex string. Can be used as Orange, Orange() or with
 
 **Returns:** `string`
 
-Returns hex string of orange (#FF8000)
+Returns the color orange (#FF8000)
 
 ---
 
@@ -1538,7 +1538,7 @@ Purple
 Purple([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Purple, Purple() or with a specific opacity Purple(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Purple, Purple() or with a specific opacity Purple(10).
 
 **Parameters:**
 
@@ -1548,7 +1548,7 @@ Enumeration, returns a color hex string. Can be used as Purple, Purple() or with
 
 **Returns:** `string`
 
-Returns hex string of purple (#FF1a8c)
+Returns the color purple (#FF1a8c)
 
 ---
 
@@ -1559,7 +1559,7 @@ Red
 Red([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Red, Red() or with a specific opacity Red(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Red, Red() or with a specific opacity Red(10).
 
 **Parameters:**
 
@@ -1569,7 +1569,7 @@ Enumeration, returns a color hex string. Can be used as Red, Red() or with a spe
 
 **Returns:** `string`
 
-Returns hex string of red (#FF0000)
+Returns the color red (#FF0000)
 
 ---
 
@@ -1580,7 +1580,7 @@ SkyBlue
 SkyBlue([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as SkyBlue, SkyBlue() or with a specific opacity SkyBlue(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as SkyBlue, SkyBlue() or with a specific opacity SkyBlue(10).
 
 **Parameters:**
 
@@ -1590,7 +1590,7 @@ Enumeration, returns a color hex string. Can be used as SkyBlue, SkyBlue() or wi
 
 **Returns:** `string`
 
-Returns hex string of skyblue (#33CCFF)
+Returns the color skyblue (#33CCFF)
 
 ---
 
@@ -1601,7 +1601,7 @@ Teal
 Teal([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Teal, Teal() or with a specific opacity Teal(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Teal, Teal() or with a specific opacity Teal(10).
 
 **Parameters:**
 
@@ -1611,7 +1611,7 @@ Enumeration, returns a color hex string. Can be used as Teal, Teal() or with a s
 
 **Returns:** `string`
 
-Returns hex string of teal (#008080)
+Returns the color teal (#008080)
 
 ---
 
@@ -1622,7 +1622,7 @@ White
 White([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as White, White() or with a specific opacity White(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as White, White() or with a specific opacity White(10).
 
 **Parameters:**
 
@@ -1632,7 +1632,7 @@ Enumeration, returns a color hex string. Can be used as White, White() or with a
 
 **Returns:** `string`
 
-Returns hex string of white (#FFFFFF)
+Returns the color white (#FFFFFF)
 
 ---
 
@@ -1643,7 +1643,7 @@ Yellow
 Yellow([opacity])
 ```
 
-Enumeration, returns a color hex string. Can be used as Yellow, Yellow() or with a specific opacity Yellow(10).
+Enumeration, returns a color, which every color parameter accepts in place of a hex string. Can be used as Yellow, Yellow() or with a specific opacity Yellow(10).
 
 **Parameters:**
 
@@ -1653,7 +1653,7 @@ Enumeration, returns a color hex string. Can be used as Yellow, Yellow() or with
 
 **Returns:** `string`
 
-Returns hex string of yellow (#FFFF00)
+Returns the color yellow (#FFFF00)
 
 ---
 
@@ -2028,7 +2028,7 @@ Constant representing the order type. Used by SetOrderType() or PlaceOrders comm
 StopLimitOrderType
 ```
 
-Stop-Limit order type enum with a standard timeout of 10 minutes. In live trading, when the exchange does not declare this type, the order is refused before it is sent: it fails with "Requested order type '...' is not supported by ..." and the bot keeps running. Backtests do not check this and simulate the order anyway. Used by SetOrderType() or PlaceOrders commands.
+Stop-Limit order type enum with a standard timeout of 10 minutes. In live trading, when the exchange does not declare this type, the order is refused before it is sent: it fails with "Requested order type '...' is not supported by ..." and the bot keeps running. Backtests do not check this and simulate the order anyway. Used by the PlaceOrders commands together with a triggerPrice. SetOrderType() refuses it, because managed trading never passes a trigger price.
 
 **Type:** `enum`
 
@@ -2040,7 +2040,7 @@ Stop-Limit order type enum with a standard timeout of 10 minutes. In live tradin
 StopMarketOrderType
 ```
 
-Stop-Market order type enum. In live trading, when the exchange does not declare this type, the order is refused before it is sent: it fails with "Requested order type '...' is not supported by ..." and the bot keeps running. Backtests do not check this and simulate the order anyway. Used by SetOrderType() or PlaceOrders commands.
+Stop-Market order type enum. In live trading, when the exchange does not declare this type, the order is refused before it is sent: it fails with "Requested order type '...' is not supported by ..." and the bot keeps running. Backtests do not check this and simulate the order anyway. Used by the PlaceOrders commands together with a triggerPrice. SetOrderType() refuses it, because managed trading never passes a trigger price.
 
 **Type:** `enum`
 
@@ -2052,7 +2052,7 @@ Stop-Market order type enum. In live trading, when the exchange does not declare
 TakeProfitLimitOrderType
 ```
 
-Take-profit limit order type enum with a standard timeout of 10 minutes. In live trading, when the exchange does not declare this type, the order is refused before it is sent: it fails with "Requested order type '...' is not supported by ..." and the bot keeps running. Backtests do not check this and simulate the order anyway. Used by SetOrderType() or PlaceOrders commands.
+Take-profit limit order type enum with a standard timeout of 10 minutes. In live trading, when the exchange does not declare this type, the order is refused before it is sent: it fails with "Requested order type '...' is not supported by ..." and the bot keeps running. Backtests do not check this and simulate the order anyway. Used by the PlaceOrders commands together with a triggerPrice. SetOrderType() refuses it, because managed trading never passes a trigger price.
 
 **Type:** `enum`
 
@@ -2064,7 +2064,7 @@ Take-profit limit order type enum with a standard timeout of 10 minutes. In live
 TakeProfitMarketOrderType
 ```
 
-Take-Profit-Market order type enum. In live trading, when the exchange does not declare this type, the order is refused before it is sent: it fails with "Requested order type '...' is not supported by ..." and the bot keeps running. Backtests do not check this and simulate the order anyway. Used by SetOrderType() or PlaceOrders commands.
+Take-Profit-Market order type enum. In live trading, when the exchange does not declare this type, the order is refused before it is sent: it fails with "Requested order type '...' is not supported by ..." and the bot keeps running. Backtests do not check this and simulate the order anyway. Used by the PlaceOrders commands together with a triggerPrice. SetOrderType() refuses it, because managed trading never passes a trigger price.
 
 **Type:** `enum`
 

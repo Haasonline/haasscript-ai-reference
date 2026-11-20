@@ -1,11 +1,11 @@
 # Technical Analysis
 
-157 functions across 3 categories.
+179 functions across 3 categories.
 
 ## Categories
 
-- [Easy Indicators](#easy-indicators) (50 commands)
-- [Technical Analysis](#technical-analysis) (98 commands)
+- [Easy Indicators](#easy-indicators) (61 commands)
+- [Technical Analysis](#technical-analysis) (109 commands)
 - [Technical Analysis Helpers](#technical-analysis-helpers) (9 commands)
 
 ---
@@ -204,7 +204,7 @@ Automatically defines the input fields, calculates the BBANDS %B, plots the char
 
 **Returns:** `enum`
 
-Returns a signal based on the GetBuySellLevelSignal() template. Signals are generated when price breaks above Upper and below Lower band.
+Returns a signal based on the GetBuySellLevelSignal() template on Bollinger %B, (close - lower) / (upper - lower): 0 at the lower band, 1 at the upper. With the default levels it goes long when price closes below the lower band and short when it closes above the upper band.
 
 ---
 
@@ -293,6 +293,28 @@ Automatically defines the input fields, calculates the CDL, plots the chart and 
 **Returns:** `enum`
 
 Returns a signal based on selected Candle Pattern.
+
+---
+
+## EasyCMF
+
+```lua
+EasyCMF(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the CMF, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a signal based on CMF, its MA and the selected signal type. The default signal is long above 0 and short below 0.
 
 ---
 
@@ -538,6 +560,28 @@ Returns a signal based on fixed long/short levels.
 
 ---
 
+## EasyHMA
+
+```lua
+EasyHMA(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the HMA, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a signal based on the GetAboveBelowSignal() template. The signal is long while the faster HMA is above the slower HMA and short while it is below, on every update, not only at the moment they cross.
+
+---
+
 ## EasyICHIMOKU
 
 ```lua
@@ -688,7 +732,7 @@ Automatically defines the input fields, calculates the MA, plots the chart and r
 
 **Returns:** `enum`
 
-Returns a signal based on the GetAboveBelowSignal() template. Signals are produced when faster MA crosses above or below the slower MA.
+Returns a signal based on the GetAboveBelowSignal() template. The signal is long while the faster MA is above the slower MA and short while it is below, on every update, not only at the moment they cross.
 
 ---
 
@@ -802,6 +846,28 @@ Returns a signal based on PPO and selected signal type.
 
 ---
 
+## EasyRMA
+
+```lua
+EasyRMA(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the RMA, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a signal based on the GetAboveBelowSignal() template. The signal is long while the faster RMA is above the slower RMA and short while it is below, on every update, not only at the moment they cross.
+
+---
+
 ## EasyROC
 
 ```lua
@@ -843,6 +909,28 @@ Automatically defines the input fields, calculates the RSI, plots the chart and 
 **Returns:** `enum`
 
 Returns a signal based on the GetBuySellLevelSignal() template.
+
+---
+
+## EasyRVWAP
+
+```lua
+EasyRVWAP(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the RVWAP, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+With a band multiplier of 0, returns a long signal while price is above the rolling VWAP and a short signal while it is below. With bands, returns a signal based on the GetBuySellLevelSignal() template: long below the lower band, short above the upper band.
 
 ---
 
@@ -890,6 +978,28 @@ Returns a signal based on SlowRSI & RSI values and selected signal type.
 
 ---
 
+## EasySQZMOM
+
+```lua
+EasySQZMOM(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the SQZMOM, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns no signal while the squeeze is on (volatility compressed). Otherwise a long signal while momentum is above zero and a short signal while it is below.
+
+---
+
 ## EasySSTOCH
 
 ```lua
@@ -897,6 +1007,28 @@ EasySSTOCH(chartIndex, [name], [interval])
 ```
 
 Automatically defines the input fields, calculates the SSTOCH, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a signal based on the GetBuySellLevelSignal() template.
+
+---
+
+## EasySTC
+
+```lua
+EasySTC(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the STC, plots the chart and returns the signal.
 
 **Parameters:**
 
@@ -975,6 +1107,50 @@ Automatically defines the input fields, calculates the STOCHRSI, plots the chart
 **Returns:** `enum`
 
 Returns a signal based on the GetCrossOverUnderSignal() template.
+
+---
+
+## EasySUPERSMOOTHER
+
+```lua
+EasySUPERSMOOTHER(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the SUPERSMOOTHER, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a signal based on the GetAboveBelowSignal() template. The signal is long while the faster SUPERSMOOTHER is above the slower SUPERSMOOTHER and short while it is below, on every update, not only at the moment they cross.
+
+---
+
+## EasySUPERTREND
+
+```lua
+EasySUPERTREND(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the SUPERTREND, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a long signal while price is above the SuperTrend line (uptrend) and a short signal while it is below (downtrend).
 
 ---
 
@@ -1066,6 +1242,72 @@ Returns a signal based on ULTOSC, it's MA and selected signal type.
 
 ---
 
+## EasyVWAP
+
+```lua
+EasyVWAP(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the VWAP, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+With a band multiplier of 0, returns a long signal while price is above the daily VWAP and a short signal while it is below. With bands, returns a signal based on the GetBuySellLevelSignal() template: long below the lower band, short above the upper band.
+
+---
+
+## EasyVWMA
+
+```lua
+EasyVWMA(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the VWMA, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a long signal while price is above the VWMA and a short signal while it is below.
+
+---
+
+## EasyWAVETREND
+
+```lua
+EasyWAVETREND(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the WAVETREND, plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a long signal when WT1 crosses above WT2 while WT1 is below the oversold level, a short signal when WT1 crosses below WT2 while WT1 is above the overbought level, and no signal otherwise. WT2 is the 4-period SMA of WT1.
+
+---
+
 ## EasyWILLR
 
 ```lua
@@ -1106,7 +1348,7 @@ Automatically defines the input fields, calculates the ZLMA, plots the chart and
 
 **Returns:** `enum`
 
-Returns a signal based on the GetAboveBelowSignal() template. Signals are produced when faster ZLMA crosses above or below the slower ZLMA.
+Returns a signal based on the GetAboveBelowSignal() template. The signal is long while the faster ZLMA is above the slower ZLMA and short while it is below, on every update, not only at the moment they cross.
 
 ---
 
@@ -1472,19 +1714,19 @@ Returns an array with 3 results arrays. Upper on index 1, middle on index 2 and 
 BETA(prices1, prices2, period)
 ```
 
-The Beta (BETA) value can measure he volatility of a coin in relation to that of the market.
-For stock investors the beta value[1] of a portfolio is an important measure of risk, a value above 1 means the
-investment is more volatile than the market, a value lower than 1 is less volatile.
-It can be helpful to do a beta analysis for your portfolio to see how returns match up against the beta and
-spot real winners (low beta, high returns). Since most altcoins are still sold and bought using Bitcoin (BTC),
-its price could be used as the [Market's source data] (2nd input parameter), which results BTC a beta of 1. This indicator is usually plotted to its own chart.
+The Beta (BETA) value measures how strongly a coin moves with a benchmark market, from the returns of both over the lookback period.
+A value above 1 means the coin is more volatile than the benchmark, a value below 1 means it is less volatile.
+Pass the benchmark first and the coin second: BETA(market, asset, period) returns the beta of the second input measured against the first.
+For example, with BTC as the benchmark, BETA(btcPrices, ethPrices, 20) gives ETH's beta against BTC.
+Swapping the two inputs returns the benchmark's beta against the coin instead, which is a different number, not the same value inverted.
+This indicator is usually plotted to its own chart.
 
 **Parameters:**
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `prices1` | `HaasNumberCollection` | Yes | Asset's source data. |
-| `prices2` | `HaasNumberCollection` | Yes | Market's source data. |
+| `prices1` | `HaasNumberCollection` | Yes | The benchmark market's source data, for example BTC. The result is measured against this input. |
+| `prices2` | `HaasNumberCollection` | Yes | The asset's source data. The result is this input's beta against the benchmark. |
 | `period` | `number` | Yes | Lookback period length. |
 
 **Returns:** `HaasNumberCollection`
@@ -1640,6 +1882,34 @@ The Choppiness Index, designed by E.W. Dreiss, is an indicator which is directio
 **Returns:** `HaasNumberCollection`
 
 Returns the CHOP result.
+
+---
+
+## CMF
+
+```lua
+CMF(high, low, close, volume, period)
+```
+
+The Chaikin Money Flow (CMF), developed by Marc Chaikin, measures buying and selling pressure over a period.
+Each candle's volume counts as buying when it closes near its high and as selling when it closes near its low
+(the money flow multiplier, from -1 to 1). CMF is the sum of that money flow volume over the period divided by
+the total volume, so it moves between -1 and 1: above 0 means buying pressure, below 0 selling pressure.
+A candle with no range (high equals low) counts as neutral, and a period with no volume returns 0.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `high` | `HaasNumberCollection` | Yes | High prices array. |
+| `low` | `HaasNumberCollection` | Yes | Low prices array. |
+| `close` | `HaasNumberCollection` | Yes | Close prices array. |
+| `volume` | `HaasNumberCollection` | Yes | Market volume array. |
+| `period` | `number` | Yes | Period length. |
+
+**Returns:** `HaasNumberCollection`
+
+Returns the CMF result.
 
 ---
 
@@ -1904,6 +2174,30 @@ Returns the FastRSI result.
 
 ---
 
+## HMA
+
+```lua
+HMA(prices, period)
+```
+
+The Hull Moving Average (HMA), developed by Alan Hull, is a fast and smooth moving average
+that almost removes lag while keeping the line smooth. It is calculated as WMA(2 * WMA(prices, period / 2) - WMA(prices, period), sqrt(period)),
+with period / 2 and sqrt(period) rounded down. It is usually plotted on the price chart, and a turn in its direction
+or a cross with the price is used as a trend signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `prices` | `HaasNumberCollection` | Yes | Source data. |
+| `period` | `number` | Yes | Period length. |
+
+**Returns:** `HaasNumberCollection`
+
+Returns the HMA result.
+
+---
+
 ## HT_DCPERIOD
 
 ```lua
@@ -2099,7 +2393,7 @@ Returns the ICHIMOKU result.
 |-------|------|------|-------------|
 | 1 | `conversion` | `HaasNumberCollection` | The conversion line of the Ichimoku. |
 | 2 | `base` | `HaasNumberCollection` | The base line of the Ichimoku. |
-| 3 | `spanA` | `HaasNumberCollection` | The leading span  of the Ichimoku. |
+| 3 | `spanA` | `HaasNumberCollection` | The leading span of the Ichimoku. |
 | 4 | `spanB` | `HaasNumberCollection` | The leading span B of the Ichimoku. |
 
 ---
@@ -2849,6 +3143,32 @@ Returns the PPO result.
 
 ---
 
+## RMA
+
+```lua
+RMA(prices, period)
+```
+
+The Running Moving Average (RMA), also called the Smoothed Moving Average (SMMA) or Wilder's moving average,
+is the smoothing J. Welles Wilder used in the RSI and ATR. It is an exponential average with a weight of 1 / period
+on the newest price, so it reacts more slowly than an EMA of the same period. The first value is the simple average of
+the first period prices, and each value after it is (previous * (period - 1) + price) / period, the same as Pine Script's ta.rma.
+WWS() uses the same recurrence but starts from the first price, so the two converge as more prices are added
+(the seed's influence decays by (period - 1) / period per bar: about 5% of the starting gap is left after 3 periods).
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `prices` | `HaasNumberCollection` | Yes | Source data. |
+| `period` | `number` | Yes | Period length. |
+
+**Returns:** `HaasNumberCollection`
+
+Returns the RMA result.
+
+---
+
 ## ROC
 
 ```lua
@@ -2990,6 +3310,43 @@ Returns the RSI_ALTB result.
 
 ---
 
+## RVWAP
+
+```lua
+RVWAP(high, low, close, volume, [period], [bandMultiplier])
+```
+
+The rolling Volume Weighted Average Price (RVWAP) is the VWAP of the last period candles: the sum of typical
+price (high + low + close) / 3 times volume, divided by the sum of volume, over a window that moves with every candle.
+Unlike VWAP() it never starts over at 00:00 UTC, so it behaves like a volume-weighted moving average of the typical price.
+Optional bands are drawn a number of volume-weighted standard deviations above and below it; with a band multiplier
+of 0 the upper and lower outputs equal the RVWAP. A window with no volume uses the plain average of its typical prices.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `high` | `HaasNumberCollection` | Yes | High prices array. |
+| `low` | `HaasNumberCollection` | Yes | Low prices array. |
+| `close` | `HaasNumberCollection` | Yes | Close prices array. |
+| `volume` | `HaasNumberCollection` | Yes | Market volume array. |
+| `period` | `number` | No | Candles in the window. Default is 20. |
+| `bandMultiplier` | `number` | No | Standard deviations between the RVWAP and each band. Default is 0, no bands. |
+
+**Returns:** `dynamic`
+
+Returns the RVWAP result.
+
+**Container fields** (accessible by name or 1-based index):
+
+| Index | Name | Type | Description |
+|-------|------|------|-------------|
+| 1 | `rvwap` | `HaasNumberCollection` | The rolling VWAP line. |
+| 2 | `upper` | `HaasNumberCollection` | The upper band. Equals the RVWAP when the band multiplier is 0. |
+| 3 | `lower` | `HaasNumberCollection` | The lower band. Equals the RVWAP when the band multiplier is 0. |
+
+---
+
 ## SAR
 
 ```lua
@@ -3126,6 +3483,46 @@ Returns the SMA2 result.
 
 ---
 
+## SQZMOM
+
+```lua
+SQZMOM(high, low, close, [bbLength], [bbMultiplier], [kcLength], [kcMultiplier], [useTrueRange])
+```
+
+Squeeze Momentum, the LazyBear version of John Carter's TTM Squeeze. The squeeze is on while the Bollinger
+Bands sit inside the Keltner Channel (volatility is compressed) and off once they move outside it again. Momentum is the
+linear regression of the close against the middle of the Keltner range, drawn as a histogram: above zero is bullish,
+below zero bearish. The usual reading is to wait while the squeeze is on and trade in momentum's direction once it fires.
+Returns the momentum and the squeeze state (1 = squeeze on, -1 = squeeze off, 0 = neither).
+Defaults: BB 20 / 2.0, KC 20 / 1.5, true range on. LazyBear's TradingView script applies the KC multiplier to the bands
+as well; set the BB multiplier to 1.5 to match it exactly.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `high` | `HaasNumberCollection` | Yes | High prices array. |
+| `low` | `HaasNumberCollection` | Yes | Low prices array. |
+| `close` | `HaasNumberCollection` | Yes | Close prices array. |
+| `bbLength` | `number` | No | Bollinger Bands length. Default is 20. |
+| `bbMultiplier` | `number` | No | Bollinger Bands standard deviation multiplier. Default is 2. |
+| `kcLength` | `number` | No | Keltner Channel length, also the momentum length. Default is 20. |
+| `kcMultiplier` | `number` | No | Keltner Channel range multiplier. Default is 1.5. |
+| `useTrueRange` | `boolean` | No | Use the true range for the Keltner Channel (true) or high minus low (false). Default is true. |
+
+**Returns:** `dynamic`
+
+Returns the SQZMOM result.
+
+**Container fields** (accessible by name or 1-based index):
+
+| Index | Name | Type | Description |
+|-------|------|------|-------------|
+| 1 | `momentum` | `HaasNumberCollection` | The momentum histogram values. |
+| 2 | `squeeze` | `HaasNumberCollection` | The squeeze state: 1 = on, -1 = off, 0 = neither. |
+
+---
+
 ## SSTOCH
 
 ```lua
@@ -3144,6 +3541,35 @@ The Simple Stochastic (SSTOCH)
 **Returns:** `HaasNumberCollection`
 
 Returns the SSTOCH result.
+
+---
+
+## STC
+
+```lua
+STC(prices, [fastPeriod], [slowPeriod], [cycle], [factor])
+```
+
+The Schaff Trend Cycle (STC), developed by Doug Schaff, runs the MACD through two smoothed stochastic
+passes, so it turns earlier than the MACD and moves between 0 and 100. Readings below 25 are usually treated as oversold
+and above 75 as overbought; a turn up from below 25 or down from above 75 is the common signal.
+EasySTC does not wait for the turn: it signals long for as long as the STC is below its buy level and short for as long
+as it is above its sell level (the GetBuySellLevelSignal() template).
+Defaults: fast period 23, slow period 50, cycle 10, factor 0.5.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `prices` | `HaasNumberCollection` | Yes | Source data. |
+| `fastPeriod` | `number` | No | Period of the fast EMA of the MACD. Default is 23. |
+| `slowPeriod` | `number` | No | Period of the slow EMA of the MACD. Default is 50. |
+| `cycle` | `number` | No | Length of the stochastic window (the cycle). Default is 10. |
+| `factor` | `number` | No | Smoothing factor of each stochastic pass, above 0 and at most 1. Default is 0.5. |
+
+**Returns:** `HaasNumberCollection`
+
+Returns the STC result.
 
 ---
 
@@ -3270,6 +3696,67 @@ Returns the STOCHRSI result.
 |-------|------|------|-------------|
 | 1 | `fastK` | `HaasNumberCollection` | The %K line. |
 | 2 | `fastD` | `HaasNumberCollection` | The %D line. |
+
+---
+
+## SUPERSMOOTHER
+
+```lua
+SUPERSMOOTHER(prices, [period])
+```
+
+John Ehlers' Super Smoother is a two-pole low-pass filter: it removes the price swings shorter than the
+period while adding much less lag than a moving average of the same length. With a = exp(-1.414 * pi / period),
+c2 = 2 * a * cos(1.414 * pi / period), c3 = -(a^2) and c1 = 1 - c2 - c3, each value is
+c1 * (price + previous price) / 2 + c2 * previous value + c3 * the value before that.
+The first two values start from the price itself, and those two are not returned.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `prices` | `HaasNumberCollection` | Yes | Source data. |
+| `period` | `number` | No | Period length, the shortest swing that is kept. Default is 10. |
+
+**Returns:** `HaasNumberCollection`
+
+Returns the SUPERSMOOTHER result.
+
+---
+
+## SUPERTREND
+
+```lua
+SUPERTREND(high, low, close, [atrPeriod], [multiplier])
+```
+
+SuperTrend is a trend-following overlay built on the Average True Range (ATR). It draws a line a set
+number of ATRs below price while the trend is up and above price while it is down. The line only moves in the
+trend's direction, and the trend flips when a candle closes through it. Most traders use it as a trailing stop
+or trend filter: long while price is above the line, short while it is below.
+Returns the SuperTrend line and the direction (1 for up, -1 for down). The ATR uses Wilder's smoothing, as in ATR().
+Porting from Pine Script: ta.supertrend's direction is the opposite (-1 for up, 1 for down), so flip any check on it.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `high` | `HaasNumberCollection` | Yes | High prices array. |
+| `low` | `HaasNumberCollection` | Yes | Low prices array. |
+| `close` | `HaasNumberCollection` | Yes | Close prices array. |
+| `atrPeriod` | `number` | No | ATR period length. Default is 10. |
+| `multiplier` | `number` | No | ATR multiplier. Default is 3. |
+
+**Returns:** `dynamic`
+
+Returns the SUPERTREND result.
+
+**Container fields** (accessible by name or 1-based index):
+
+| Index | Name | Type | Description |
+|-------|------|------|-------------|
+| 1 | `supertrend` | `HaasNumberCollection` | The SuperTrend line. |
+| 2 | `direction` | `HaasNumberCollection` | The trend direction: 1 for up, -1 for down (the opposite of Pine's ta.supertrend). |
 
 ---
 
@@ -3551,6 +4038,109 @@ Returns the VAR result.
 
 ---
 
+## VWAP
+
+```lua
+VWAP(high, low, close, volume, [bandMultiplier])
+```
+
+The Volume Weighted Average Price (VWAP) is the average price paid during the day, weighted by volume:
+the running sum of typical price (high + low + close) / 3 times volume, divided by the running sum of volume.
+Crypto trades around the clock, so this VWAP starts over every day at 00:00 UTC, which is what most exchanges show.
+A candle belongs to the UTC day it opened in. On daily and longer intervals every candle is its own day, so the VWAP
+equals that candle's typical price. Optional bands are drawn a number of volume-weighted standard deviations above and
+below the VWAP; with a band multiplier of 0 the upper and lower outputs equal the VWAP.
+The oldest day in the data is left out when the data starts after that day's 00:00, because its VWAP would be missing
+the start of the day; the current day is always returned. A day with no volume so far uses the candle's typical price.
+The price history reaches back at most 1000 candles, so on 1-minute candles the start of the day is out of reach from
+about 16:40 UTC, and until the next day starts the VWAP covers only the newest 1000 candles.
+Pass price arrays straight from the price commands (HighPrices(), GetVolume() and so on), which carry each candle's time.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `high` | `HaasNumberCollection` | Yes | High prices array. |
+| `low` | `HaasNumberCollection` | Yes | Low prices array. |
+| `close` | `HaasNumberCollection` | Yes | Close prices array. |
+| `volume` | `HaasNumberCollection` | Yes | Market volume array. |
+| `bandMultiplier` | `number` | No | Standard deviations between the VWAP and each band. Default is 0, no bands. |
+
+**Returns:** `dynamic`
+
+Returns the VWAP result.
+
+**Container fields** (accessible by name or 1-based index):
+
+| Index | Name | Type | Description |
+|-------|------|------|-------------|
+| 1 | `vwap` | `HaasNumberCollection` | The VWAP line. |
+| 2 | `upper` | `HaasNumberCollection` | The upper band. Equals the VWAP when the band multiplier is 0. |
+| 3 | `lower` | `HaasNumberCollection` | The lower band. Equals the VWAP when the band multiplier is 0. |
+
+---
+
+## VWMA
+
+```lua
+VWMA(prices, volume, period)
+```
+
+The Volume Weighted Moving Average (VWMA) averages prices over a period like a simple moving average,
+but weights every candle by its volume, so candles that traded more count for more. When volume rises
+with a move the VWMA follows price more closely than the SMA of the same period; a gap between the two
+shows where the volume was. A window with no volume at all falls back to the plain average of its prices.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `prices` | `HaasNumberCollection` | Yes | Prices array, usually the close prices. |
+| `volume` | `HaasNumberCollection` | Yes | Market volume array. |
+| `period` | `number` | Yes | Period length. |
+
+**Returns:** `HaasNumberCollection`
+
+Returns the VWMA result.
+
+---
+
+## WAVETREND
+
+```lua
+WAVETREND(prices, [channelLength], [averageLength], [signalLength])
+```
+
+WaveTrend, LazyBear's port of the WaveTrend oscillator. It measures how far the typical price (hlc3) sits from
+its own EMA, relative to the EMA of that distance, then smooths the result. WT1 is the oscillator and WT2 a 4-period SMA
+of it. Readings above 53 to 60 are usually treated as overbought and below -53 to -60 as oversold; WT1 crossing WT2 inside
+those zones is the common signal.
+Returns WT1 and WT2. Defaults: channel length 10, average length 21, signal length 4. The EMAs are seeded with the SMA
+of their first values, as EMA() is; TradingView seeds them with the first value, so the first few hundred candles differ
+slightly until both converge.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `prices` | `HaasNumberCollection` | Yes | Source data, usually HLCPrices() (the typical price). |
+| `channelLength` | `number` | No | Channel length (n1). Default is 10. |
+| `averageLength` | `number` | No | Average length (n2). Default is 21. |
+| `signalLength` | `number` | No | SMA length of WT2. Default is 4. |
+
+**Returns:** `dynamic`
+
+Returns the WAVETREND result.
+
+**Container fields** (accessible by name or 1-based index):
+
+| Index | Name | Type | Description |
+|-------|------|------|-------------|
+| 1 | `wt1` | `HaasNumberCollection` | The WaveTrend oscillator (WT1). |
+| 2 | `wt2` | `HaasNumberCollection` | The signal line (WT2), an SMA of WT1. |
+
+---
+
 ## WCLPRICE
 
 ```lua
@@ -3660,6 +4250,8 @@ Welles Wilder's Smoothing (WWS), developed by J. Welles Wilder, Jr. and
 is part of the Wilder's RSI indicator implementation. This indicator smooths price
 movements to help you identify and spot bullish and bearish trends.
 This indicator is usually plotted on the price chart.
+It is the same recurrence as RMA(), (previous * (period - 1) + price) / period, but starts from the first price
+instead of the simple average of the first period prices. Use RMA() to match Pine Script's ta.rma exactly.
 
 **Parameters:**
 
@@ -3775,7 +4367,7 @@ Calculates the number of ticks since the last crossover.
 
 **Returns:** `number`
 
-Returns the number of ticks since the last crossover. Return value of 1 represents the crossunder happening 'now'.
+Returns the number of ticks since the last crossover, using the same rule as CrossOver (the older bar may touch the other value, <=). A return value of 1 represents the crossover happening 'now'. Returns 999 when no crossover is found.
 
 ---
 
@@ -3817,7 +4409,7 @@ Calculates the number of ticks since the last crossunder.
 
 **Returns:** `number`
 
-Returns the number of ticks since the last crossunder. Return value of 1 represents the crossunder happening 'now'.
+Returns the number of ticks since the last crossunder, using the same rule as CrossUnder (the older bar may touch the other value, >=). A return value of 1 represents the crossunder happening 'now'. Returns 999 when no crossunder is found.
 
 ---
 

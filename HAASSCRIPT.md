@@ -183,7 +183,7 @@ local previousRsi = Load("myKey")
 
 ## Command Index
 
-HaasScript provides **570 functions** organized into **6 logical domains**:
+HaasScript provides **593 functions** organized into **6 logical domains**:
 
 ### [Advanced Features](haasscript/advanced.md)
 
@@ -203,13 +203,13 @@ HaasScript provides **570 functions** organized into **6 logical domains**:
 
 | Category | Functions |
 |----------|-----------|
-| Price Data | 16 |
+| Price Data | 17 |
 | Price Market Information | 12 |
 | Profit Information | 6 |
 | Time Information | 19 |
 | Wallet | 11 |
 
-**64 functions total** — [View full documentation →](haasscript/data-and-prices.md)
+**65 functions total** — [View full documentation →](haasscript/data-and-prices.md)
 
 ### [Constants](haasscript/enumerations.md)
 
@@ -253,11 +253,11 @@ HaasScript provides **570 functions** organized into **6 logical domains**:
 
 | Category | Functions |
 |----------|-----------|
-| Easy Indicators | 50 |
-| Technical Analysis | 98 |
+| Easy Indicators | 61 |
+| Technical Analysis | 109 |
 | Technical Analysis Helpers | 9 |
 
-**157 functions total** — [View full documentation →](haasscript/technical-analysis.md)
+**179 functions total** — [View full documentation →](haasscript/technical-analysis.md)
 
 ### [Trading & Positions](haasscript/trading.md)
 
@@ -284,6 +284,12 @@ HaasScript provides **570 functions** organized into **6 logical domains**:
 - **Minimize API calls** - Cache price data and indicator results
 - **Use appropriate periods** - Longer indicator periods (1-450) are supported
 - **Avoid complex loops** - Scripts timeout after 2 minutes
+
+### Execution Limits
+
+- **A single line may run at most 50,000 times per update.** The count is per instruction, not a total for the script: two separate loops of 40,000 iterations each are fine. A loop's own test runs once more than its body, so a single `for` loop tops out at 49,999 iterations, and nested loops count the inner body's total runs (an outer loop of 300 around an inner loop of 200 runs the inner body 60,000 times).
+  Going over stops the script with `Execution limit reached: line <n> ran more than 50,000 times in one update. Reduce the loop size or spread the work over several updates.`
+- **Custom commands may nest at most 50 deep.** Going over stops the script with `Command nesting limit reached: more than 50 nested script or custom command calls. Check for a custom command that calls itself.`
 
 ### Risk Management
 

@@ -34,7 +34,7 @@ This repository contains **AI-optimized documentation** for HaasScript, specific
 ├── AGENTS.md                   # AI assistant guidance & best practices (non-MCP sessions)
 ├── HAASSCRIPT.md               # Technical reference overview
 └── haasscript/
-    ├── technical-analysis.md  # 157 indicator commands
+    ├── technical-analysis.md  # 179 indicator commands
     ├── trading.md             # 136 trading & position commands
     ├── helpers.md             # 118 utility commands
     ├── enumerations.md        # 198 constant values

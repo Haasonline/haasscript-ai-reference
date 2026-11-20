@@ -1,10 +1,10 @@
 # Data & Prices
 
-64 functions across 5 categories.
+65 functions across 5 categories.
 
 ## Categories
 
-- [Price Data](#price-data) (16 commands)
+- [Price Data](#price-data) (17 commands)
 - [Price Market Information](#price-market-information) (12 commands)
 - [Profit Information](#profit-information) (6 commands)
 - [Time Information](#time-information) (19 commands)
@@ -260,6 +260,27 @@ A collection with an average of high and low prices. Sorted from new to old.
 **Returns:** `HaasNumberCollection`
 
 Returns a collection of an average of high and low prices.
+
+---
+
+## IsClosedCandleFinal
+
+```lua
+IsClosedCandleFinal([interval], [market])
+```
+
+Checks whether the candle that closed last is complete in the prices this update reads. Right after a candle closes, a bot with high-speed updates can run before the exchange's last minute of that candle is stored. Until then the closed candle's close and volume can still change. The answer matches the price commands in the same update, so check it first in the update, before acting on fullCandles data at a candle boundary. Built-in indicators keep their result for the candle only once it is complete, so they follow this answer. OptimizedForInterval callbacks, custom commands and SourceManager still run once per candle, so skip them for that interval while this returns false. Always true in backtests. Also true 45 seconds after the boundary, because a minute without trades is never stored. Waits for that timeout on weekly and monthly intervals, on very deep price histories, and on markets with no trade in the candle's last minute.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `interval` | `number` | No | The candle interval. Default is the main interval. |
+| `market` | `string` | No | The market. Default is the selected main market. |
+
+**Returns:** `boolean`
+
+Returns true when the closed candle is complete, false while its last minute is not stored yet.
 
 ---
 
@@ -825,7 +846,7 @@ Sets a custom base value used in the ROI calculation (realized profits / baseVal
 ## AdjustTimestamp
 
 ```lua
-AdjustTimestamp([unix], [addSeconds], [addMinutes], [addHours], [addDays], [addMonths], [addYears])
+AdjustTimestamp([unix], [addSeconds], [addMinutes], [addHours], [addMonths], [addDays], [addYears])
 ```
 
 Adjusts an Unix timestamp.
@@ -838,8 +859,8 @@ Adjusts an Unix timestamp.
 | `addSeconds` | `number` | No | Number of seconds to add. |
 | `addMinutes` | `number` | No | Number of minutes to add. |
 | `addHours` | `number` | No | Number of hours to add. |
-| `addDays` | `number` | No | Number of days to add. |
 | `addMonths` | `number` | No | Number of months to add. |
+| `addDays` | `number` | No | Number of days to add. |
 | `addYears` | `number` | No | Number of years to add. |
 
 **Returns:** `number`
@@ -1238,7 +1259,7 @@ Returns the current unix timestamp.
 Balance([accountId], [coin], [market])
 ```
 
-Total balance specifications of a specific currency. Available, locked and total balance. Does not work yet in backtests and for simulated accounts.
+Available, locked and total balance of a currency.
 
 **Parameters:**
 

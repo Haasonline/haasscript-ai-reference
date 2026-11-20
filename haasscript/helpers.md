@@ -129,19 +129,19 @@ Returns the list.
 ArrayFind(input, value, [filterType])
 ```
 
-Returns a new list of indices of the matching values. Matching-rules specified by filterType.
+Returns a new list of the positions of the matching values. Matching rules are set by filterType. The positions depend on the input type. On a Lua table they are 1-based, so they can be used directly as an index (t[i]). On a series (a price source or HNC) they are 0-based: the newest bar is position 0, so add 1 before using one as an index (close[i + 1]). Using a series result directly as an index reads the next newer bar (one bar closer to the newest), and a match on the newest bar (0) stops the script with an out-of-range error.
 
 **Parameters:**
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `input` | `dynamic` | Yes | Source data. |
+| `input` | `dynamic` | Yes | Source data: a Lua table (1-based result) or a series (0-based result, newest bar = 0). |
 | `value` | `dynamic` | Yes | Value to match. |
 | `filterType` | `enum` | No | The type of filter to use. Default is ArrayFilterInclusiveType. |
 
 **Returns:** `dynamic`
 
-Returns the list.
+Returns the list of positions: 1-based for a Lua table input, 0-based for a series input (newest bar = 0; add 1 before indexing the series).
 
 ---
 
@@ -164,7 +164,7 @@ Gets the value on a specific index. A negative index will take from the end of t
 
 **Returns:** `dynamic`
 
-Return the value on that index.
+Return the value on that index, of any type. A negative index is counted from the end first (-1 is the last value); returns nil when the index is still outside 1..#input, for tables, series and result containers alike.
 
 ---
 
@@ -221,7 +221,7 @@ Removes an element from a specified index.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `input` | `dynamic` | Yes | Source data. |
+| `input` | `dynamic` | Yes | Source data. A table or a number series (HNC, price data). |
 | `index` | `number` | Yes | Index of the element to remove. |
 
 **Returns:** `dynamic`
@@ -299,7 +299,7 @@ Returns the sorted array.
 ArraySum(input, [key])
 ```
 
-Computes the sum of the array. Can be used in combination with a list of numbers or container results like GetAllOpenOrders() or GetAllFinishedOrders().
+Computes the sum of the array. Can be used in combination with a list of numbers or container results like GetAllOpenOrders() or GetAllFilledOrders().
 
 **Parameters:**
 
@@ -644,7 +644,7 @@ Validates all values on being false.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `values[]` | `...boolean` | Yes | The boolean to compare. |
+| `values[]` | `...boolean` | Yes | The booleans to compare. Pass each value as a separate argument: a table counts only its first element. |
 
 **Returns:** `boolean`
 
@@ -727,7 +727,7 @@ Validates all values on being true.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `values[]` | `...boolean` | Yes | The boolean to compare. |
+| `values[]` | `...boolean` | Yes | The booleans to compare. Pass each value as a separate argument: a table counts only its first element. |
 
 **Returns:** `boolean`
 
@@ -768,7 +768,7 @@ Validates if any of the values is true.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `values[]` | `...boolean` | Yes | The boolean to compare. |
+| `values[]` | `...boolean` | Yes | The booleans to compare. Pass each value as a separate argument: a table counts only its first element. |
 
 **Returns:** `boolean`
 
@@ -1106,7 +1106,7 @@ Returns the smallest integral value greater than or equal to the specified numbe
 Change(prices)
 ```
 
-Calculates the absolute price changes between the values.
+Calculates the change between consecutive values (newer minus older).
 
 **Parameters:**
 
@@ -1934,7 +1934,7 @@ Initialize a file that can be exported later. Rows are written with WriteExportD
 Load(key, [defaultValue])
 ```
 
-Loads a value saved on the specified key.
+Loads a value saved on the specified key. When nothing is saved on the key, the default value is returned and saved on it; when the saved value cannot be read (e.g. the read timed out), the run ends and the next run tries again.
 
 **Parameters:**
 
@@ -1994,7 +1994,7 @@ Create an error message in the log.
 LogWalletError(message)
 ```
 
-Create a warning message in the log and activates the trade amount error.
+Logs a warning and shows the bot as Insufficient funds for this update.
 
 **Parameters:**
 
@@ -2135,7 +2135,7 @@ Creates an item in the bot's custom reports. Use group="Override" to override st
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | `key` | `string` | Yes | The name of the item. |
-| `value` | `dynamic` | Yes | The value of the item. |
+| `value` | `dynamic` | Yes | The value of the item. May be nil; in the Override group nil clears the override. |
 | `group` | `string` | No | The report group name. Defaults to 'Custom Report'. Use 'Override' to override a standard bot report field (e.g. CustomReport("RealizedProfit", myValue, "Override")). |
 | `displayValue` | `boolean` | No | When set to true, this value will be visible on the bot list in the UI. |
 
@@ -2212,7 +2212,7 @@ HNC is an array on which match can be applied directly. This is not position wit
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | `size` | `number` | No | The size of the array. Default 0. |
-| `value` | `number` | No | The default value when size is set. Default is 0. |
+| `value` | `number` | No | The default value when size is set. Decimals are kept as written. Default is 0. |
 
 **Returns:** `HaasNumberCollection`
 
@@ -2339,17 +2339,17 @@ Object containing the parsed information.
 ParseJson(json)
 ```
 
-Parses JSON data string and returns it as an object. URLs are also supported.
+Parses a JSON data string (an object, an array or a single value) and returns it as an object. Downloading from a URL is only supported on self-hosted servers. Invalid JSON logs a warning and returns nil.
 
 **Parameters:**
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `json` | `string` | Yes | The JSON data string or URL to download JSON data from. |
+| `json` | `string` | Yes | The JSON data string. On self-hosted servers this can also be an http(s) URL to download JSON data from; on HaasOnline Cloud a URL logs a warning and returns nil. |
 
 **Returns:** `dynamic`
 
-Object containing the parsed information.
+Object containing the parsed information, or nil if the data could not be loaded or parsed.
 
 ---
 
