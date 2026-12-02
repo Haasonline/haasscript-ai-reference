@@ -1,15 +1,16 @@
 # Constants
 
-198 enumerations across 17 categories.
+213 enumerations across 18 categories.
 
 ## Categories
 
 - [Enumerations Array filter Types](#enumerations-array-filter-types) (4 commands)
 - [Enumerations Candle Pattern](#enumerations-candle-pattern) (65 commands)
-- [Enumerations Charting](#enumerations-charting) (31 commands)
+- [Enumerations Charting](#enumerations-charting) (43 commands)
 - [Enumerations Color](#enumerations-color) (20 commands)
 - [Enumerations Contract Type](#enumerations-contract-type) (3 commands)
 - [Enumerations Data Types](#enumerations-data-types) (11 commands)
+- [Enumerations FVG Mitigation](#enumerations-fvg-mitigation) (3 commands)
 - [Enumerations Margin Mode](#enumerations-margin-mode) (2 commands)
 - [Enumerations Moving Averages](#enumerations-moving-averages) (9 commands)
 - [Enumerations Order Types](#enumerations-order-types) (8 commands)
@@ -920,6 +921,54 @@ Constant representing the line decoration. Used by LineOptions() for example.
 
 ---
 
+## ExtendBoth
+
+```lua
+ExtendBoth
+```
+
+Constant value: a line extend enum: the line runs on past both points. Used by DrawLine().
+
+**Type:** `enum`
+
+---
+
+## ExtendLeft
+
+```lua
+ExtendLeft
+```
+
+Constant value: a line extend enum: the line runs on past its first point. Used by DrawLine().
+
+**Type:** `enum`
+
+---
+
+## ExtendNone
+
+```lua
+ExtendNone
+```
+
+Constant value: a line extend enum: the line ends at its two points. Used by DrawLine().
+
+**Type:** `enum`
+
+---
+
+## ExtendRight
+
+```lua
+ExtendRight
+```
+
+Constant value: a line extend enum: the line runs on past its second point. Used by DrawLine().
+
+**Type:** `enum`
+
+---
+
 ## HeikinAshi
 
 ```lua
@@ -939,6 +988,102 @@ HLC
 ```
 
 Constant representing the price plot. Used by PlotPrice() or ChartSetOptions()
+
+**Type:** `enum`
+
+---
+
+## LabelDown
+
+```lua
+LabelDown
+```
+
+Constant value: a label style enum: a callout above its spot, pointing down at it. Used by DrawLabel().
+
+**Type:** `enum`
+
+---
+
+## LabelLeft
+
+```lua
+LabelLeft
+```
+
+Constant value: a label style enum: a callout right of its spot, pointing left at it. Used by DrawLabel().
+
+**Type:** `enum`
+
+---
+
+## LabelRight
+
+```lua
+LabelRight
+```
+
+Constant value: a label style enum: a callout left of its spot, pointing right at it. Used by DrawLabel().
+
+**Type:** `enum`
+
+---
+
+## LabelSizeLarge
+
+```lua
+LabelSizeLarge
+```
+
+Constant value: a label text size enum (large text). Used by DrawLabel().
+
+**Type:** `enum`
+
+---
+
+## LabelSizeNormal
+
+```lua
+LabelSizeNormal
+```
+
+Constant value: a label text size enum (normal text). Used by DrawLabel().
+
+**Type:** `enum`
+
+---
+
+## LabelSizeSmall
+
+```lua
+LabelSizeSmall
+```
+
+Constant value: a label text size enum (small text). Used by DrawLabel().
+
+**Type:** `enum`
+
+---
+
+## LabelText
+
+```lua
+LabelText
+```
+
+Constant value: a label style enum: plain text centred on its spot. Used by DrawLabel().
+
+**Type:** `enum`
+
+---
+
+## LabelUp
+
+```lua
+LabelUp
+```
+
+Constant value: a label style enum: a callout below its spot, pointing up at it. Used by DrawLabel().
 
 **Type:** `enum`
 
@@ -1826,6 +1971,45 @@ VoidDataType
 ```
 
 Constant representing the data type.
+
+**Type:** `enum`
+
+---
+
+
+# Enumerations FVG Mitigation
+
+## FvgMitigationFull
+
+```lua
+FvgMitigationFull
+```
+
+Constant value: a Fair Value Gap mitigation rule for FVG(): the gap is filled once price trades through all of it, below a bullish gap's bottom or above a bearish gap's top (the default). Landing exactly on the level does not count.
+
+**Type:** `enum`
+
+---
+
+## FvgMitigationMidpoint
+
+```lua
+FvgMitigationMidpoint
+```
+
+Constant value: a Fair Value Gap mitigation rule for FVG(): the gap is filled once price goes past its middle. Landing exactly on the level does not count.
+
+**Type:** `enum`
+
+---
+
+## FvgMitigationTouch
+
+```lua
+FvgMitigationTouch
+```
+
+Constant value: a Fair Value Gap mitigation rule for FVG(): the gap is filled once price trades into it, below a bullish gap's top or above a bearish gap's bottom. Landing exactly on the level does not count.
 
 **Type:** `enum`
 

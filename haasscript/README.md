@@ -14,14 +14,14 @@ Documentation is organized into logical domains for easy navigation:
 
 | Domain | Commands | Documentation |
 |--------|----------|---------------|
-| Advanced Features | 96 | [View →](advanced.md) |
+| Advanced Features | 100 | [View →](advanced.md) |
 | Data & Prices | 65 | [View →](data-and-prices.md) |
-| Constants | 198 | [View →](enumerations.md) |
+| Constants | 213 | [View →](enumerations.md) |
 | Helpers & Utilities | 118 | [View →](helpers.md) |
-| Technical Analysis | 179 | [View →](technical-analysis.md) |
+| Technical Analysis | 181 | [View →](technical-analysis.md) |
 | Trading & Positions | 135 | [View →](trading.md) |
 
-**Total:** 791 commands across 6 domains
+**Total:** 812 commands across 6 domains
 
 ## File Count
 

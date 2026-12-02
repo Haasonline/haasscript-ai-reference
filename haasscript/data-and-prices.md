@@ -1182,6 +1182,8 @@ Returns the actual time slept in milliseconds.
 
 **Note:** Sleep time does not count toward script execution timeout, allowing multiple Sleep() calls without triggering warnings.
 
+**Note:** Sleep only pauses a running bot. During the script's initialization (compile, activation) and in backtests it returns at once, with the same return value.
+
 **Example — Anti-Detection Order Timing:**
 
 ```lua

@@ -183,13 +183,13 @@ local previousRsi = Load("myKey")
 
 ## Command Index
 
-HaasScript provides **593 functions** organized into **6 logical domains**:
+HaasScript provides **599 functions** organized into **6 logical domains**:
 
 ### [Advanced Features](haasscript/advanced.md)
 
 | Category | Functions |
 |----------|-----------|
-| Charting | 30 |
+| Charting | 34 |
 | Custom Commands Helpers | 8 |
 | Input Fields | 22 |
 | Input Settings | 6 |
@@ -197,7 +197,7 @@ HaasScript provides **593 functions** organized into **6 logical domains**:
 | Settings | 24 |
 | Social Media | 3 |
 
-**96 functions total** — [View full documentation →](haasscript/advanced.md)
+**100 functions total** — [View full documentation →](haasscript/advanced.md)
 
 ### [Data & Prices](haasscript/data-and-prices.md)
 
@@ -217,10 +217,11 @@ HaasScript provides **593 functions** organized into **6 logical domains**:
 |----------|-----------|
 | Enumerations Array filter Types | 4 |
 | Enumerations Candle Pattern | 65 |
-| Enumerations Charting | 31 |
+| Enumerations Charting | 43 |
 | Enumerations Color | 20 |
 | Enumerations Contract Type | 3 |
 | Enumerations Data Types | 11 |
+| Enumerations FVG Mitigation | 3 |
 | Enumerations Margin Mode | 2 |
 | Enumerations Moving Averages | 9 |
 | Enumerations Order Types | 8 |
@@ -233,7 +234,7 @@ HaasScript provides **593 functions** organized into **6 logical domains**:
 | Enumerations Trading | 3 |
 | Enumerations Trading LR | 4 |
 
-**198 enumerations total** — [View full documentation →](haasscript/enumerations.md)
+**213 enumerations total** — [View full documentation →](haasscript/enumerations.md)
 
 ### [Helpers & Utilities](haasscript/helpers.md)
 
@@ -253,11 +254,11 @@ HaasScript provides **593 functions** organized into **6 logical domains**:
 
 | Category | Functions |
 |----------|-----------|
-| Easy Indicators | 61 |
-| Technical Analysis | 109 |
+| Easy Indicators | 62 |
+| Technical Analysis | 110 |
 | Technical Analysis Helpers | 9 |
 
-**179 functions total** — [View full documentation →](haasscript/technical-analysis.md)
+**181 functions total** — [View full documentation →](haasscript/technical-analysis.md)
 
 ### [Trading & Positions](haasscript/trading.md)
 

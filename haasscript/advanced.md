@@ -1,10 +1,10 @@
 # Advanced Features
 
-96 functions across 7 categories.
+100 functions across 7 categories.
 
 ## Categories
 
-- [Charting](#charting) (30 commands)
+- [Charting](#charting) (34 commands)
 - [Custom Commands Helpers](#custom-commands-helpers) (8 commands)
 - [Input Fields](#input-fields) (22 commands)
 - [Input Settings](#input-settings) (6 commands)
@@ -99,6 +99,88 @@ Gives control over chart options such as title and height.
 | `title` | `string` | No | Chart title. |
 | `height` | `number` | No | Chart height. Below 1 will be treated as percentage (0.5-50%). |
 | `style` | `enum` | No | Price plot style. |
+
+**Returns:** `void`
+
+---
+
+## DrawBox
+
+```lua
+DrawBox(chartId, name, time1, price1, time2, price2, [fillColor], [borderColor], [borderWidth], [decoration], [text], [textColor])
+```
+
+Draws a box between two corners, each a time and a price, given in the same order as DrawLine: time1, price1, time2, price2. The corners can be any two opposite corners in either order; the box spans from the earlier time to the later one and from the lower price to the higher one. A Pine box.new(left, top, right, bottom) ports without rearranging. Calling it again with the same chart id and name moves or restyles the box; RemoveDrawing takes it off. Pass nil as time2 to let the box run on to the latest candle, so an open zone needs no update per candle. Draws in backtests, and on a live bot's chart while its script plots are shown. A drawing time is on the same time axis as Haas candle stamps, and Haas stamps a candle at its close. A time equal to a candle's stamp lands on that candle. A time between two stamps lands on the candle that contains it, which is the candle with the next stamp after that time. Pine's time is a candle's open, so a port that carries open times must add one interval, or it draws one candle to the left. The backend stores the time as given. Placing it on a candle is the renderer's job. Each chart keeps at most 250 drawings (boxes, lines and labels together, apart from the other annotations): above that the one changed longest ago is removed. Drawings can be on at most 20 charts. Drawing a name again with the same values changes nothing.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartId` | `number` | Yes | The chart index on which to draw. 0 is the main price chart. |
+| `name` | `string` | Yes | Name of the drawing, unique per chart id. Drawing the same name again moves or restyles it. |
+| `time1` | `number` | Yes | Time of the first corner. Unix timestamp in seconds, for example Time() or a value from the price data's timestamps. |
+| `price1` | `number` | Yes | Price (y-axis value) of the first corner. |
+| `time2` | `dynamic` | Yes | Time of the opposite corner. Unix timestamp in seconds, for example Time() or a value from the price data's timestamps. Pass nil (or 0) to run on to the latest candle. |
+| `price2` | `number` | Yes | Price (y-axis value) of the opposite corner. |
+| `fillColor` | `string` | No | Fill color. Default is sky blue at 20% opacity. |
+| `borderColor` | `string` | No | Border color. Default is sky blue. |
+| `borderWidth` | `number` | No | Border width in pixels, 0 to 10. 0 draws no border. Default is 1. |
+| `decoration` | `enum` | No | Border decoration. Default is Solid. |
+| `text` | `string` | No | Text inside the box, at most 500 characters. |
+| `textColor` | `string` | No | Text color. Default is the border color. |
+
+**Returns:** `void`
+
+---
+
+## DrawLabel
+
+```lua
+DrawLabel(chartId, name, time, price, text, [textColor], [size], [style], [backgroundColor])
+```
+
+Draws text at a time and a price, as plain text or in a callout that points at that spot. Calling it again with the same chart id and name moves it or changes its text or style; RemoveDrawing takes it off. Draws in backtests, and on a live bot's chart while its script plots are shown. A drawing time is on the same time axis as Haas candle stamps, and Haas stamps a candle at its close. A time equal to a candle's stamp lands on that candle. A time between two stamps lands on the candle that contains it, which is the candle with the next stamp after that time. Pine's time is a candle's open, so a port that carries open times must add one interval, or it draws one candle to the left. The backend stores the time as given. Placing it on a candle is the renderer's job. Each chart keeps at most 250 drawings (boxes, lines and labels together, apart from the other annotations): above that the one changed longest ago is removed. Drawings can be on at most 20 charts. Drawing a name again with the same values changes nothing.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartId` | `number` | Yes | The chart index on which to draw. 0 is the main price chart. |
+| `name` | `string` | Yes | Name of the drawing, unique per chart id. Drawing the same name again moves or restyles it. |
+| `time` | `number` | Yes | Time of the label. Unix timestamp in seconds, for example Time() or a value from the price data's timestamps. |
+| `price` | `number` | Yes | Price (y-axis value) of the label. |
+| `text` | `string` | Yes | The text, at most 500 characters. |
+| `textColor` | `string` | No | Text color. Default is sky blue. |
+| `size` | `enum` | No | Text size. Default is LabelSizeNormal. |
+| `style` | `enum` | No | LabelText draws the text centred on the spot. LabelUp, LabelDown, LabelLeft and LabelRight draw it in a callout whose pointer points up, down, left or right at the spot. Default is LabelText. |
+| `backgroundColor` | `string` | No | Fill of the callout. Default is the chart's own. Not used by LabelText. |
+
+**Returns:** `void`
+
+---
+
+## DrawLine
+
+```lua
+DrawLine(chartId, name, time1, price1, time2, price2, [color], [width], [decoration], [extend])
+```
+
+Draws a line between two points, each a time and a price, and can extend it past either end. Calling it again with the same chart id and name moves or restyles the line; RemoveDrawing takes it off. Pass nil as time2 to put the second point on the latest candle. Draws in backtests, and on a live bot's chart while its script plots are shown. A drawing time is on the same time axis as Haas candle stamps, and Haas stamps a candle at its close. A time equal to a candle's stamp lands on that candle. A time between two stamps lands on the candle that contains it, which is the candle with the next stamp after that time. Pine's time is a candle's open, so a port that carries open times must add one interval, or it draws one candle to the left. The backend stores the time as given. Placing it on a candle is the renderer's job. Each chart keeps at most 250 drawings (boxes, lines and labels together, apart from the other annotations): above that the one changed longest ago is removed. Drawings can be on at most 20 charts. Drawing a name again with the same values changes nothing.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartId` | `number` | Yes | The chart index on which to draw. 0 is the main price chart. |
+| `name` | `string` | Yes | Name of the drawing, unique per chart id. Drawing the same name again moves or restyles it. |
+| `time1` | `number` | Yes | Time of the first point. Unix timestamp in seconds, for example Time() or a value from the price data's timestamps. |
+| `price1` | `number` | Yes | Price (y-axis value) of the first point. |
+| `time2` | `dynamic` | Yes | Time of the second point. Unix timestamp in seconds, for example Time() or a value from the price data's timestamps. Pass nil (or 0) to use the latest candle. |
+| `price2` | `number` | Yes | Price (y-axis value) of the second point. |
+| `color` | `string` | No | Line color. Default is sky blue. |
+| `width` | `number` | No | Line width in pixels, 1 to 10. Default is 1. |
+| `decoration` | `enum` | No | Line decoration. Default is Solid. |
+| `extend` | `enum` | No | Runs the line on past its first point (ExtendLeft), its second point (ExtendRight) or both (ExtendBoth). Default is ExtendNone. |
 
 **Returns:** `void`
 
@@ -614,8 +696,8 @@ Draws a vertical zone on the chart.
 | `chartId` | `number` | Yes | The chart index on which to plot the data. |
 | `name` | `string` | Yes | Name of the zone. This needs to be unique per index. |
 | `color` | `string` | Yes | The zone inner color. |
-| `start` | `number` | Yes | The lowest value of the zone on the y-axis. |
-| `end` | `number` | Yes | The highest value of the zone on the y-axis. |
+| `start` | `number` | Yes | The unix timestamp on the time axis where the zone begins. |
+| `end` | `number` | Yes | The unix timestamp on the time axis where the zone ends. |
 
 **Returns:** `void`
 
@@ -639,6 +721,25 @@ Creates volume bars. The bars can be styles accordingly. A positive chartId will
 | `upFill` | `boolean` | No | The inner color of the up candle volume bars. |
 | `downFill` | `boolean` | No | The inner color of the down candle volume bars. |
 | `side` | `enum` | No | The axis side to snap. |
+
+**Returns:** `void`
+
+---
+
+## RemoveDrawing
+
+```lua
+RemoveDrawing(chartId, name)
+```
+
+Takes a box, line or label drawn with DrawBox, DrawLine or DrawLabel off the chart. Does nothing when the chart has no drawing with that name. Does not remove plotted lines or the PlotHorizontalLine, PlotHorizontalZone, PlotVerticalLine and PlotVerticalZone annotations.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartId` | `number` | Yes | The chart index the drawing is on. |
+| `name` | `string` | Yes | Name the drawing was drawn with. |
 
 **Returns:** `void`
 
@@ -1964,7 +2065,7 @@ Send a text message to your Telegram.
 SendNotification(title, message)
 ```
 
-Sends a notification to your browser and configured push channels (Discord, Telegram). Has no effect during backtests.
+Sends a notification to the places you set up for script notifications: in the app, as browser notifications, on Telegram and Discord, and to your webhooks. Has no effect during backtests.
 
 **Parameters:**
 

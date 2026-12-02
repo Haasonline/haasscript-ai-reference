@@ -1915,7 +1915,7 @@ Deletes a value on a specific key.
 InitExportData(name, headers)
 ```
 
-Initialize a file that can be exported later. Rows are written with WriteExportData, which only records during a backtest. Cloud servers allow up to 25 export files per script.
+Initialize a file that can be exported later. Rows are written with WriteExportData, which only records during a backtest. Cloud servers allow up to 25 export files per script, each with up to 1,000 headers.
 
 **Parameters:**
 
@@ -2088,7 +2088,7 @@ Stores a value for this session only.
 WriteExportData(name, values)
 ```
 
-Write data to a file that can be exported later. Only records during a backtest. Self-hosted file size is unlimited, use with caution; cloud servers cap a file at 250,000 rows.
+Write data to a file that can be exported later. Only records during a backtest. Self-hosted file size is unlimited, use with caution; cloud servers cap a file at 250,000 rows and 200 MB.
 
 **Parameters:**
 

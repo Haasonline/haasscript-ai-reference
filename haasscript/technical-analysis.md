@@ -1,11 +1,11 @@
 # Technical Analysis
 
-179 functions across 3 categories.
+181 functions across 3 categories.
 
 ## Categories
 
-- [Easy Indicators](#easy-indicators) (61 commands)
-- [Technical Analysis](#technical-analysis) (109 commands)
+- [Easy Indicators](#easy-indicators) (62 commands)
+- [Technical Analysis](#technical-analysis) (110 commands)
 - [Technical Analysis Helpers](#technical-analysis-helpers) (9 commands)
 
 ---
@@ -557,6 +557,28 @@ Automatically defines the input fields, calculates the FixedLongShort, plots the
 **Returns:** `enum`
 
 Returns a signal based on fixed long/short levels.
+
+---
+
+## EasyFVG
+
+```lua
+EasyFVG(chartIndex, [name], [interval])
+```
+
+Automatically defines the input fields, calculates the Fair Value Gaps (FVG), plots the chart and returns the signal.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `chartIndex` | `number` | Yes | Chart index on which to plot. |
+| `name` | `string` | No | Unique name of the indicator. |
+| `interval` | `number` | No | Used interval for price data. Default is 0 and the main interval will be used. |
+
+**Returns:** `enum`
+
+Returns a long signal while price (the newest closed close) is inside an open bullish gap, a short signal while it is inside an open bearish gap, and no signal otherwise. Draws one box per open gap, from candle C (the newest of the three) on to the latest candle; with the Show Mitigated input on, mitigated gaps stay as dimmed boxes that end on the candle that mitigated them.
 
 ---
 
@@ -2174,6 +2196,57 @@ Returns the FastRSI result.
 
 ---
 
+## FVG
+
+```lua
+FVG(high, low, close, [minSize], [mitigation], [useCloses])
+```
+
+Fair Value Gap, the three-candle gap of ICT / smart-money trading. With candles A, B and C (oldest to newest), a
+bullish gap forms on C when the low of C is above the high of A, and the gap runs from the high of A to the low of C. A
+bearish gap forms when the high of C is below the low of A, and runs from the high of C to the low of A. A gap stays open
+until price comes back into it (mitigation); traders use open gaps as entry and target levels. Mitigation is strict: price
+has to go past the level, and a wick or close landing exactly on it leaves the gap open.
+Returns per candle, newest first: direction (1 bullish, -1 bearish, 0 none, the sign convention of CDL()), top and bottom of
+the gap that formed on that candle. Also returns the nearest open bullish gap (at or below price) and the nearest open
+bearish gap (at or above price), measured from the newest closed close, each with its top, bottom and the time it formed.
+Everything is computed from the price arrays on every call, with no saved state, so a backtest and a live bot report the
+same gaps; a gap older than the price window is forgotten. Gaps form and are mitigated on closed candles only: when the
+arrays end in the unfinished candle (fullCandles = false), that candle is ignored and its outputs are 0. Pass HighPrices(),
+LowPrices() and ClosePrices() directly: arrays that were changed lose the candle times, so the formed time is then 0 and
+the unfinished candle cannot be recognised.
+
+**Parameters:**
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| `high` | `HaasNumberCollection` | Yes | High prices array. |
+| `low` | `HaasNumberCollection` | Yes | Low prices array. |
+| `close` | `HaasNumberCollection` | Yes | Close prices array. |
+| `minSize` | `number` | No | Ignore gaps narrower than this, as a percentage of the close of candle C. Default is 0 (every gap). |
+| `mitigation` | `enum` | No | When a gap counts as filled: FvgMitigationFull (price goes past the far edge, through the whole gap; the default), FvgMitigationMidpoint (past its middle) or FvgMitigationTouch (past the near edge, into the gap). Landing exactly on the level does not count. |
+| `useCloses` | `boolean` | No | If true, only closes count towards mitigation. Default is false: wicks (highs and lows) count. |
+
+**Returns:** `dynamic`
+
+Returns the FVG result.
+
+**Container fields** (accessible by name or 1-based index):
+
+| Index | Name | Type | Description |
+|-------|------|------|-------------|
+| 1 | `direction` | `HaasNumberCollection` | Per candle: 1 when a bullish gap formed on it, -1 when a bearish gap formed, 0 otherwise. |
+| 2 | `top` | `HaasNumberCollection` | Per candle: the top of the gap that formed on it, 0 when none did. |
+| 3 | `bottom` | `HaasNumberCollection` | Per candle: the bottom of the gap that formed on it, 0 when none did. |
+| 4 | `bullTop` | `number` | Top of the nearest open bullish gap, 0 when there is none. |
+| 5 | `bullBottom` | `number` | Bottom of the nearest open bullish gap, 0 when there is none. |
+| 6 | `bullTime` | `number` | Unix time of candle C of the nearest open bullish gap (candles are stamped at their close), 0 when there is none. |
+| 7 | `bearTop` | `number` | Top of the nearest open bearish gap, 0 when there is none. |
+| 8 | `bearBottom` | `number` | Bottom of the nearest open bearish gap, 0 when there is none. |
+| 9 | `bearTime` | `number` | Unix time of candle C of the nearest open bearish gap (candles are stamped at their close), 0 when there is none. |
+
+---
+
 ## HMA
 
 ```lua
@@ -3313,7 +3386,7 @@ Returns the RSI_ALTB result.
 ## RVWAP
 
 ```lua
-RVWAP(high, low, close, volume, [period], [bandMultiplier])
+RVWAP(high, low, close, volume, [period], [bandMultiplier], [source])
 ```
 
 The rolling Volume Weighted Average Price (RVWAP) is the VWAP of the last period candles: the sum of typical
@@ -3321,6 +3394,9 @@ price (high + low + close) / 3 times volume, divided by the sum of volume, over 
 Unlike VWAP() it never starts over at 00:00 UTC, so it behaves like a volume-weighted moving average of the typical price.
 Optional bands are drawn a number of volume-weighted standard deviations above and below it; with a band multiplier
 of 0 the upper and lower outputs equal the RVWAP. A window with no volume uses the plain average of its typical prices.
+The optional source array replaces the typical price with any price you choose, for example
+RVWAP(HighPrices(), LowPrices(), ClosePrices(), GetVolume(), 20, 0, SourcePrices(ClosePriceSource)) for a close-weighted RVWAP.
+The bands and the no-volume fallback then use that source too.
 
 **Parameters:**
 
@@ -3332,6 +3408,7 @@ of 0 the upper and lower outputs equal the RVWAP. A window with no volume uses t
 | `volume` | `HaasNumberCollection` | Yes | Market volume array. |
 | `period` | `number` | No | Candles in the window. Default is 20. |
 | `bandMultiplier` | `number` | No | Standard deviations between the RVWAP and each band. Default is 0, no bands. |
+| `source` | `HaasNumberCollection` | No | Prices to weight in place of the typical price (high + low + close) / 3, for example SourcePrices(ClosePriceSource). Default is the typical price. |
 
 **Returns:** `dynamic`
 
@@ -4041,7 +4118,7 @@ Returns the VAR result.
 ## VWAP
 
 ```lua
-VWAP(high, low, close, volume, [bandMultiplier])
+VWAP(high, low, close, volume, [bandMultiplier], [source])
 ```
 
 The Volume Weighted Average Price (VWAP) is the average price paid during the day, weighted by volume:
@@ -4055,6 +4132,9 @@ the start of the day; the current day is always returned. A day with no volume s
 The price history reaches back at most 1000 candles, so on 1-minute candles the start of the day is out of reach from
 about 16:40 UTC, and until the next day starts the VWAP covers only the newest 1000 candles.
 Pass price arrays straight from the price commands (HighPrices(), GetVolume() and so on), which carry each candle's time.
+The optional source array replaces the typical price with any price you choose, for example
+VWAP(HighPrices(), LowPrices(), ClosePrices(), GetVolume(), 0, SourcePrices(ClosePriceSource)) for a close-weighted VWAP.
+The bands and the no-volume fallback then use that source too. Candle times still come from high.
 
 **Parameters:**
 
@@ -4065,6 +4145,7 @@ Pass price arrays straight from the price commands (HighPrices(), GetVolume() an
 | `close` | `HaasNumberCollection` | Yes | Close prices array. |
 | `volume` | `HaasNumberCollection` | Yes | Market volume array. |
 | `bandMultiplier` | `number` | No | Standard deviations between the VWAP and each band. Default is 0, no bands. |
+| `source` | `HaasNumberCollection` | No | Prices to weight in place of the typical price (high + low + close) / 3, for example SourcePrices(ClosePriceSource). Default is the typical price. |
 
 **Returns:** `dynamic`
 
