@@ -55,7 +55,7 @@ A completed status means execution ended, not that trading succeeded. Before rep
 Before updating a Lab, call `get_lab_details`. Prefer bare input names when configuring parameters because the server resolves them against the current compile.
 `O` is an explicit value list; `range=[start,end,step]` is shorthand. Use one, not both.
 Filter failed/partial and zero-trade results before ranking. Prefer robust parameter neighbourhoods and worst-regime performance over isolated ROI peaks.
-Remember: `create_lab` may default tradeAmount to 100.0, so explicitly set the intended trade amount in `update_lab`.
+Remember: `create_lab` requires `trade_amount` (base-denominated, e.g. 0.01 BTC). `clone_lab` copies the source lab's amount, so check `settings.tradeAmount` after cloning.
 
 ## Performance Analysis
 Every analysis should give:

@@ -42,7 +42,7 @@ rather than assuming.
 | **Historical data depth** | Years (BTC/USDT daily data verified back to Jan 2018) | empty/partial result | Confirm per market with `check_market_data` (no auth required) before relying on an old period. |
 | **`get_lab_results` page size** | No server cap observed at 81 results, but ~1.1 KB per entry | oversized MCP payload | 81 entries ≈ 95 KB — larger than most MCP clients can ingest in one response. Keep `page_length` ≤ 45 and paginate via `next_page_id`. |
 | **Large `list_*` payloads** | `list_scripts` / `list_accounts` on mature accounts return 100–500 KB | oversized MCP payload | Expect big responses to be truncated or spilled by the client. Filter/summarise rather than dumping raw output. |
-| **New-lab `tradeAmount` default** | **100.0** | silent — no error | `create_lab` ignores your intended size until you set it via `update_lab` settings. Results are incomparable with standalone runs until fixed. |
+| **Lab `tradeAmount`** | required `trade_amount` on `create_lab` | none | Pass the same size as your standalone runs, or results are not comparable. `clone_lab` copies the source lab's amount. |
 | **Live bots** | Read-only over MCP | — | Observe state/positions/orders/logs only. Create/start/stop/delete happens in the HTS web interface. |
 | **Rejected calls are free** | — | — | Both window errors return instantly without starting anything, so probing a server's boundary costs nothing. |
 

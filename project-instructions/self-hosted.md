@@ -371,7 +371,7 @@ For `edit_script_source` on spot scripts, `accountId` can be left empty `""`. Fo
 |------|---------|
 | `list_labs` | List all lab records with name, status, and progress. |
 | `get_lab_details(lab_id)` | Full lab config: settings, optimisation config, and parameter ranges. Always call this before `update_lab` to retrieve the current blobs. |
-| `create_lab(script_id, name, account_id, market, interval, style)` | Create a new lab linked to a script. `market`, `interval`, and `style` (chart style, use `301`) are all required. **Default `tradeAmount` is `100.0`** — override in the first `update_lab` call for realistic backtests. |
+| `create_lab(script_id, name, account_id, market, interval, style, trade_amount)` | Create a new lab linked to a script. `market`, `interval`, `style` (chart style, use `301`) and `trade_amount` (base-denominated, above 0) are all required. On an older server whose `create_lab` has no `trade_amount` argument, the lab gets a trade amount of `100.0`: set the real one in the first `update_lab` call. |
 | `clone_lab(lab_id)` | Clone an existing lab — copies all settings and parameter ranges. Optional: `name` for the cloned lab. |
 | `update_lab(lab_id, name, type, config, settings, parameters)` | Update lab configuration and parameter ranges. **Always call `get_lab_details` first** to retrieve the current `config`, `settings`, and `parameters` blobs — these must be passed back in their entirety with your modifications. `position_mode` and `margin_mode` are set inside the `settings` object as `positionMode` and `marginMode`, not as top-level params. **Bare parameter names (e.g. `"RSI Length"`) are auto-resolved server-side to the matching hash-prefix key.** Sweep values can be specified as an explicit `O` list OR the `range: [start, end, step]` shorthand (mutually exclusive per entry — server expands `range` inclusively into `O`). See Update Lab Reference below. |
 | `start_lab_execution(lab_id, start_unix, end_unix)` | Start the optimisation run. `start_unix` and `end_unix` are required. Optional: `send_email` (boolean, defaults to `false` when omitted). |
@@ -689,9 +689,11 @@ For labs: set `positionMode` and `marginMode` inside the `settings` object when 
 2. list_labs                           → check if a lab already exists for this script
 3. If no lab:
    create_lab(script_id=<sid>, name=<n>, account_id=<aid>,
-              market="<market tag derived from detected sim account>", interval=60, style=301)
+              market="<market tag derived from detected sim account>", interval=60, style=301,
+              trade_amount=<size>)
    NOTE: create_lab auto-populates P array from script Input() fields.
-         Default tradeAmount is 100.0 — override in step 5.
+         Older servers without the trade_amount argument set tradeAmount to 100.0:
+         override it in step 5 there.
 4. get_lab_details(lab_id)             → retrieve current config (C), settings (ST),
                                           and parameters (P) blobs
 5. update_lab(
@@ -1195,7 +1197,7 @@ end)
 | `sync_market_data` date range params not supported | Schema only accepts `market`. Date range is managed server-side |
 | `get_backtest_runtime` race right after `S=3` | Occasional "not found" on the first call immediately after status flips to completed — retry after ~1s |
 | Same script cannot run two backtests concurrently | Pipeline sequentially, or clone the script (`get_script` → `add_script`) per parallel run |
-| `create_lab` default `tradeAmount=100.0` | Override in the first `update_lab` call — realistic backtests need a proper trade amount for the target market |
+| Lab trade amount | Pass `trade_amount` to `create_lab`. Older servers without that argument default to `100.0`: override it in the first `update_lab` call |
 | Full-horizon lab/backtest loads 1-minute candles even with `interval=60` | Server aggregates internally — allocate ~5× normal runtime. Not a bug |
 | `elseif Input()` calls in conditional branches registered as `static-scan.KEY` fallback only | Use separate `if` blocks at top level. Inputs in non-init branches get a `static-scan.` key prefix instead of a hash-prefix key, emitting a compile warning; these inputs may not behave as expected at runtime. |
 | Bot tools are strictly read-only | By design — MCP cannot create, start, stop, modify, or delete live bots. Bot management must be done through the HTS web UI |
@@ -1279,7 +1281,7 @@ end)
 | HTS URL | `http://127.0.0.1:8080` |
 | Default market | `BINANCE_BTC_USDT_` |
 | Default candle interval | 60 minutes |
-| Default trade amount | 0.001 (override `create_lab`'s default of 100.0 in `update_lab`) |
+| Default trade amount | 0.001 (pass it as `trade_amount` to `create_lab`) |
 | Default `positionMode` | `0` (ONE-WAY) — set explicitly inside settings object for futures backtests |
 | Default `marginMode` | `0` (CROSS) — set explicitly inside settings object for futures backtests |
 | Default `service_id` | `"LocalService-ENT"` — required for `get_backtest_status` and `cancel_backtest` |

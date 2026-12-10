@@ -280,7 +280,7 @@ Pass as a **native JSON object**, never a pre-serialised string:
 |------|---------------------|
 | `list_labs` | All labs with name, status, progress. |
 | `get_lab_details(lab_id)` | Full config: `C` (config), `ST` (settings), `P` (parameters with hash-prefix keys). **Always call before `update_lab`** and pass the blobs back with your modifications. |
-| `create_lab(script_id, name, account_id, market, interval, style)` | Create a lab. All params required; use `style=301`. Auto-populates parameters from the script's inputs. **Default `tradeAmount` is `100.0`** — override it in the first `update_lab`. |
+| `create_lab(script_id, name, account_id, market, interval, style, trade_amount)` | Create a lab. All params required; use `style=301`. `trade_amount` is base-denominated (`0.01` on a BTC market = 0.01 BTC) and must be above 0. Auto-populates parameters from the script's inputs. `clone_lab` copies the source lab's trade amount, so check `settings.tradeAmount` after cloning. |
 | `clone_lab(lab_id)` | Copy a lab with all settings and ranges. |
 | `update_lab(lab_id, name, type, config, settings, parameters)` | Update config/settings/parameter ranges. `type` must be a **string** (e.g. `"0"`), not an integer. Set `positionMode`/`marginMode` and the real `tradeAmount` inside `settings`. Parameter entries accept **bare input names** (auto-resolved server-side to hash-prefix keys; ambiguous or unknown names are rejected with the registered names listed) and either an explicit `O` value list **or** a `range: [start, end, step]` shorthand (inclusive, server-expanded — mutually exclusive with `O` per entry). |
 | `start_lab_execution(lab_id, start_unix, end_unix)` | Start the sweep. `send_email` optional. |
@@ -402,10 +402,10 @@ Requires a plan with HaasLabs (Standard or higher — see Licence Tiers); otherw
 
 ```
 1. list_labs → reuse an existing lab if one exists for the script, else:
-   create_lab(script_id, name, account_id, market, interval=60, style=301)
+   create_lab(script_id, name, account_id, market, interval=60, style=301, trade_amount=<size>)
 2. get_lab_details(lab_id) → current C / ST / P blobs
 3. update_lab(lab_id, name, type="0", config=C, settings=ST', parameters=P')
-   - ST': set real tradeAmount (create_lab defaults to 100.0!),
+   - ST': tradeAmount is already what you passed to create_lab (check it after clone_lab),
      positionMode/marginMode for futures
    - P': bare names + range shorthand or explicit O lists; I=true on swept params
 4. check_market_data(...) → confirm data (else sync_market_data)
@@ -548,7 +548,7 @@ Name scripts `ScriptName-vX.Y.Z-descriptor`: `X` = breaking logic change, `Y` = 
 | "License expired" or feature-unavailable errors | The account's licence has lapsed or its tier doesn't include the capability (see Licence Tiers — e.g. Labs and data export need Standard+). Other tools may keep working, so don't debug code first: have the user check their plan/renewal at https://haasonline.com/pricing, then retry. |
 | "No price history available" from `start_lab_execution` | No synced data for that range — `sync_market_data(market)`, wait, retry. |
 | Lab parameter rejected: "matches no input" / "matches more than one" | Bare-name auto-resolve failed; the error lists the registered names — use the exact one, or the full hash-prefix key from `get_lab_details`. |
-| All lab combos show identical ROI | Swept params missing `I: true`, or settings reset to defaults (e.g. `tradeAmount` still 100.0 from `create_lab`) — check `get_lab_details`. |
+| All lab combos show identical ROI | Swept params missing `I: true`, or settings reset to defaults (e.g. a `tradeAmount` far too large for the market, so every order is blocked) — check `get_lab_details`. |
 | Lab BIDs not found by standalone calls / absent from `get_backtest_history` | Lab backtests are scoped to their lab — always pass `lab_id` to drill in; they are deleted with `delete_lab`. |
 | `delete_backtest` returns `false` | Not an error: the ID doesn't exist, the run was cancelled (never stored), or it's a lab BID. |
 | `get_bot_runtime` errors on a stopped bot | Runtime exists only for active bots — check `get_bot` status first. |

@@ -92,7 +92,7 @@ The practical consequences:
 | **Lab export drill-in** | Full rows, uncapped | `lab_id` + the result entry's `BID` returned all 44,641 rows (1.93 MiB) for a single combo. Unlike `get_backtest_positions`, which clamps `page_length` to 1000 on the lab path. |
 | **`get_lab_results` page size** | Keep `page_length` ≤ 45 | ~1.1 KB per entry; 81 entries ≈ 95 KB already strains most clients. |
 | **`list_accounts` / `list_scripts`** | 100–500 KB on mature accounts | Measured 473 KB for `list_accounts`. Filter and summarise; never dump raw. |
-| **New-lab `tradeAmount` default** | **100.0**, silently | `create_lab` ignores your intended size until you set it via `update_lab`. Results are incomparable with standalone runs until fixed. |
+| **Lab `tradeAmount`** | Required `trade_amount` on `create_lab` | Use the same size as your standalone runs, or results are not comparable. `clone_lab` copies the source lab's amount. |
 | **Live bots** | Read-only over MCP | Observe state, positions, orders, logs. Create/start/stop happens in the HTS web interface. |
 | **Rejected window calls** | Free | They error instantly and start nothing, so probing your own tier's boundary costs nothing. |
 
@@ -418,8 +418,8 @@ populate `orderTemplate` themselves, which is why lab runs of the same script su
 hand-rolled standalone runs fail.
 
 Also note `tradeAmount` is **base-denominated** — `0.01` on a BTC market means 0.01 BTC, not
-$0.01. And `create_lab` silently defaults it to `100.0`, so always override it in
-`update_lab` or your lab and standalone results will not be comparable.
+$0.01. Pass the same size as `trade_amount` to `create_lab`, or your lab and standalone
+results will not be comparable.
 
 ### Always verify the run before trusting the data
 
@@ -748,8 +748,8 @@ compare win rate per bucket, correlate features with P&L, or filter to a single 
 - **`Save`/`Load` persist across runs.** Reset every instrumentation flag in `Finalize()` or
   a stale value leaks into the first ticks of the next backtest.
 - **One backtest per script at a time.** To parallelise, clone the script under a second name.
-- **`create_lab` defaults `tradeAmount` to 100.0.** Override it in `update_lab` or lab and
-  standalone results are not comparable.
+- **`create_lab` requires `trade_amount`.** Use the standalone runs' size, or lab and
+  standalone results are not comparable. `clone_lab` copies the source lab's amount.
 - **Labs cannot exceed 31 days** on any Cloud tier, so cross-regime validation always means
   several one-month labs rather than one long sweep.
 - **Live bots are read-only over MCP.** Any change this analysis recommends is applied in
