@@ -196,7 +196,9 @@ Get instant HaasScript coding help with these pre-configured AI assistants that 
 
 ## 📄 License
 
-This documentation is provided for reference purposes. For licensing information about HaasScript and Haasonline TradeServer, please visit [haasonline.com](https://www.haasonline.com/).
+The documentation, skills and project instructions in this repository are available under the [MIT License](LICENSE): copy them into your own AI tools, change them and share them freely.
+
+This license covers the contents of this repository only. For licensing information about HaasScript and Haasonline TradeServer, please visit [haasonline.com](https://www.haasonline.com/).
 
 ---
 
